@@ -33,16 +33,18 @@ sources:
     resource: repo://src/cli/runners.ts
   - id: openwiki-source-278e7e180eac811fc1a24f7a
     resource: repo://src/config/constants.ts
+  - id: openwiki-source-080c4525024a9b689e361cbb
+    resource: repo://src/generation/run-state.ts
   - id: openwiki-source-c923e23504de7a6af7799a24
     resource: repo://src/scheduling/schedules.ts
   - id: openwiki-source-619574be5673e1bc96e66fd0
     resource: repo://test/gitlab-example-security.test.ts
   - id: openwiki-source-7cf549510278a62e11ae8280
     resource: repo://test/scheduling/schedules.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-16T08:06:54.597Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-16T08:06:54.597Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
 # CI Scheduling and Self-Update
@@ -206,7 +208,12 @@ Every example follows the same shape:
    `openwiki code --update --print`. Provider and model are supplied through
    environment variables/secrets (for example `OPENWIKI_PROVIDER`,
    `OPENROUTER_API_KEY`, `OPENWIKI_MODEL_ID`), with LangSmith tracing variables
-   set for observability.
+   set for observability. The shipped examples write to the default `openwiki/`
+   directory; a CI run that targets a custom wiki directory can append
+   `--wiki-dir <dir>` (for example `openwiki code --update --print --wiki-dir
+   docs`), and `.openwiki.json` at the repository root records that selection so
+   later runs keep using it. See [repository wiki configuration](./repository-wiki-config.md)
+   for the full directory-resolution precedence.
 3. **Open a docs PR only on change.** The GitHub example uses
    `peter-evans/create-pull-request`, which no-ops when nothing changed. The
    GitLab and Bitbucket examples make the change check explicit: they run

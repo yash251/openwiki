@@ -60,10 +60,12 @@ sources:
     resource: repo://src/integrations/pi/openwiki.ts
   - id: openwiki-source-349c953869b025f9d4935470
     resource: repo://src/platform/language.ts
-generated: { by: "openwiki/0.10.0", at: "2026-12-19T08:04:23.900Z" }
+  - id: openwiki-source-964ae6efe5fedf7f60c60d02
+    resource: repo://src/repository-wiki/preparation.ts
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-19T08:04:23.900Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
 # Coding-Agent Integrations (IBM Bob/Codex/Claude/OpenCode/Cursor/Kiro/Oh My Pi/Antigravity/Copilot)
@@ -142,14 +144,14 @@ In order, the six lifecycle tools are: `openwiki_begin`,
 `openwiki_submit_page`, and `openwiki_finish`.
 
 - **`openwiki_begin`** — Starts or resumes a run for an absolute Git root in
-  mode `init` or `update`, with optional `language` and `force`. It validates the
-  optional `language` via `resolveLanguage` and rejects an unrecognized BCP-47
-  value with `invalid_input` before any run state is created, so a rejected
-  request leaves nothing to clean up and can simply be retried with a real code.
-  It then resolves the root, calls `beginRepositoryRun`, and either records the
-  active run or returns a proven update **no-op** (`status=noop`) without an
-  active run. A clean update returns no-op so the host reports "no update
-  required" and stops. For an active run the begin result is **bounded** by
+  mode `init` or `update`, with optional `wikiDirectory`, `language`, and
+  `force`. It validates the optional `language` via `resolveLanguage` and
+  rejects an unrecognized BCP-47 value with `invalid_input` before any run state
+  is created, so a rejected request leaves nothing to clean up and can simply
+  be retried with a real code. It then resolves the root, prepares the wiki
+  location, and either records the active run or returns a proven update
+  **no-op** (`status=noop`) without an active run. A clean update returns no-op
+  so the host reports "no update required" and stops. For an active run the begin result is **bounded** by
   `toHostActiveBeginView` (`src/integrations/core/begin-view.ts`): `changedPaths`
   is capped at `HOST_BEGIN_PATH_LIMIT` (200) and `claimIssues` at
   `HOST_BEGIN_CLAIM_ISSUE_LIMIT` (50), each carrying exact
@@ -161,7 +163,23 @@ In order, the six lifecycle tools are: `openwiki_begin`,
   `git diff --name-only HEAD` and `git ls-files --others --exclude-standard`),
   excluding `openwiki/` and `.openwikiignore`. The host loses no required work:
   planning and page jobs read the run's own state, and each page's Claims come
-  back from `openwiki_next_page`.
+  back from `openwiki_next_page`. The optional `wikiDirectory` makes begin
+  **directory-aware**: pass it only when the user explicitly requests a
+  repository-relative location (init in a chosen directory, or recovering an
+  existing custom wiki's configuration on update); never infer it from a
+  generic `docs/` or `wiki/` folder. `BeginRequest` carries `wikiDirectory`,
+  `HostSessionManager.begin` normalizes it with
+  `normalizeRepositoryWikiDirectory`, prepares the physical wiki location via
+  `prepareRepositoryWikiLocation` (mode-aware: on update it only accepts an
+  existing OpenWiki-managed directory, recovering its configuration; on init it
+  accepts a fresh custom directory and persists its configuration), and
+  forwards the prepared `wikiLocation` to `beginRepositoryRun`. If a run is already active
+  and the host passes a `wikiDirectory` that differs from the active run's
+  location, `begin` rejects the directory switch with `invalid_state` ("…finish
+  it before selecting…"), so an in-flight run is never silently repointed at
+  another wiki. The begin response returns the authoritative `wikiDirectory`;
+  the host treats that as the actual repository-relative wiki directory for
+  every path in the run and never assumes `openwiki`.
 - **`openwiki_submit_plan`** — Persists the run's final canonical page plan.
   `pages` may be empty (a valid update with no page work or only deletions), and
   `deletePages` is optional. The optional `deferUnplannedClaimIssues` flag
@@ -183,11 +201,13 @@ In order, the six lifecycle tools are: `openwiki_begin`,
   compact. Returns `status=complete` when the queue is drained.
 - **`openwiki_inspect_page_claims`** — On-demand tool that returns the current
   pending page's complete Claim set **without opaque evidence versions**, scoped
-  to the current pending job only (`jobId` must match the first pending page, or
-  the call fails with `invalid_state`). Focused updates normally need only the
-  issue Claims already returned by `openwiki_next_page`; this tool exists for the
-  case where the worker intentionally revises or removes otherwise-current
-  content whose Claim ids are not in the pending job.
+  to a pending page job only (`jobId` must identify a pending job, or the call
+  fails with `invalid_state`). In the single-worker host model the job being
+  authored is the one `openwiki_next_page` returned, so this is effectively the
+  current pending job. Focused updates normally need only the issue Claims
+  already returned by `openwiki_next_page`; this tool exists for the case where
+  the worker intentionally revises or removes otherwise-current content whose
+  Claim ids are not in the pending job.
 - **`openwiki_submit_page`** — Completes the active job after its Markdown is
   written. It takes a **sparse** payload — `confirmedClaimIds` for rechecked
   issue Claims kept unchanged, `claims` for revised/new propositions, and
@@ -289,9 +309,9 @@ without exposing the offending path.
 
 The repository-generation core accepts an optional `planningContext` (user and
 connector context) for planning and replanning, but `HostSessionManager.begin`
-does not forward one — it passes only `root`, `mode`, `language`, `force`, and
-actor identities. Host-driven runs therefore run without connector context in
-this path today.
+does not forward one — it passes `root`, `mode`, the prepared `wikiLocation`,
+`language`, `force`, and actor identities. Host-driven runs therefore run
+without connector context in this path today.
 
 ## The MCP transport
 

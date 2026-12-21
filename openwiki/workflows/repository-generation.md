@@ -14,6 +14,7 @@ tags:
     parallel-workers,
     worker-recovery,
     transcript-bounding,
+    directory-aware,
   ]
 sources:
   - id: openwiki-source-8b316b2a9d744597bffd9c56
@@ -42,18 +43,16 @@ sources:
     resource: repo://src/integrations/core/session-manager.ts
   - id: openwiki-source-5835357b69a5869be210533b
     resource: repo://src/okf/index-sync.ts
-  - id: openwiki-source-349c953869b025f9d4935470
-    resource: repo://src/platform/language.ts
   - id: openwiki-source-ec5a58d1a89689ead79b8150
     resource: repo://test/agent/repository-runner.test.ts
   - id: openwiki-source-dc16b63edff640369faec755
     resource: repo://test/agent/repository-worker-recovery.test.ts
   - id: openwiki-source-77febf5d49f26cc2405db8dd
     resource: repo://test/generation/repository-run.test.ts
-generated: { by: "openwiki/0.10.0", at: "2026-12-19T08:04:23.900Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-19T08:04:23.900Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
 # Repository Generation Lifecycle
@@ -114,6 +113,38 @@ A `skipped` job is not a terminal run state — resume resets it to `pending`.
 Source drift during finish finalizes the wiki and records a later update due rather than resetting to planning.
 `inspect_page_claims` is an on-demand read inside `generating` and does not
 appear here because it changes no phase or job status.
+
+## Directory-aware path policy
+
+Every run resolves a physical wiki location — a repository-relative directory
+(default `openwiki`) — before any durable state is written. `beginRepositoryRun`
+derives a `RepositoryWikiPaths` from the resolved location and threads it
+through the whole run: the checkpoint path, the page manifest, Claims sidecars,
+page-job normalization, the planner and worker prompts, the docs-only backend,
+and the source fingerprint all resolve paths through the one
+`RepositoryWikiPaths` rather than a hard-coded `openwiki/`. The host adapter
+validates that a requested `wikiDirectory` matches the active run's directory
+before it touches the core, and surfaces the authoritative `wikiDirectory` in
+every begin view so a later operation never guesses where the wiki lives.
+
+The `ActiveRepositoryRun` carries both `location` (the resolved
+`RepositoryWikiLocation`) and `wikiPaths` (the `RepositoryWikiPaths`), so the
+path policy is process-local and consistent across operations.
+`assertRepositoryRunStatePaths` rejects any durable page identity that is not
+canonical under the run's `RepositoryWikiPaths`, so a checkpoint can never
+persist a path outside the configured wiki root.
+
+Layout preservation does not treat a wiki-only commit as a source change.
+`createRepositorySourceSnapshot` excludes generated OpenWiki state from the
+source fingerprint entirely, and its separate `contentFingerprint` hashes only
+non-Git source content. The layout decision compares the prior run's stored
+`layoutFingerprint` against `layoutFingerprint(contentFingerprint, state)` — a
+SHA-256 over the content digest, the `wikiGoal`, and the trimmed planning
+context — not against the full source fingerprint. A commit that changed only
+wiki files therefore leaves the content fingerprint (and the layout decision)
+unchanged, so an existing page layout is preserved only when the source content
+and planning context are genuinely the same, never merely because a wiki-only
+commit advanced `gitHead`.
 
 ## Durable run state: openwiki/.run.json
 

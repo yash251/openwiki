@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b1fc6e449e8fbfa7652f4726375a0a43f7f6ece3d2cc7a15269b86ccc9fab728",
+  "pageVersion": "sha256:e9a0b6d574305c4cb4bc456630daca21feb9e5b05ec0d74ec6ef51a7dc74628e",
   "claims": [
     {
       "id": "claim_4f1bb9562e1846dc92e1f9ba3ad68ed8",
@@ -74,15 +74,15 @@
     },
     {
       "id": "claim_9c4250c920f5411abfa4b12ec778675e",
-      "statement": "The CLI `cron` subcommand (runCronCommand) manages a single \"all ingestion\" schedule by dispatching to the scheduling module's list, pause, resume, and delete helpers, saving the updated config and reconciling the Mac wake window after each mutation.",
+      "statement": "The CLI `cron` subcommand (runCronCommand) manages a single 'all ingestion' schedule by dispatching to the scheduling module's list, pause, resume, and delete helpers, saving the updated config and reconciling the Mac wake window after each mutation.",
       "evidence": [
         {
-          "resource": "repo://src/cli/runners.ts#L93-L149",
-          "version": "repo-lines-v1:sha256:af54883c38f775f31aec81a6954d36eb6a7ac9cf14d243765e32f9589ae44f78:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNTIxNTM2NWU5Zjk0YjZiNjM2ZTI5YWIzMWRhODYyMzkzODFhZGExYzk5OTQ0MjA0NGRlYjgzNDU3MGRhY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmYWJjNmNjMDFmYjRmNTZkNDgxOGFiYjAwMThjMTg4OGJmMzk4ZDI4OTcyNDdlY2MyZDQwM2Y0MTFkYWUzZTUifQ"
+          "resource": "repo://src/cli/runners.ts#L100-L133",
+          "version": "repo-lines-v1:sha256:2c0750096a9ea4ba7e966cc7118bc13e0924b16c10ba9855907ea797fa0f2010:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNTljMDdhZDFjNTVkNzFkNzc0MDBkODQ1NDdlMzM5ODQ0ZGIzNjYzMmIwYWMwYjRmNTlhZjI5NmNhMGRmMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyZDQ2YWU2M2VhM2Y3OThlODliZWU4MTcwMzBmYzlkOWRmZDg0OWUyMDY1OTUzNTQ0OGM0MzEwZTkyZTkzZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNjFiNjk3MjNlN2M3OTQzMWU5YmU3OTA1NTg5MjZhZmNhYzE3ZDMxYWY5N2RjOThhNDg1NTViYmJkNTFmM2UifQ"
         },
         {
-          "resource": "repo://src/scheduling/schedules.ts#L205-L355",
-          "version": "repo-lines-v1:sha256:fe84dbd1c5deb6cd80dd90f99329c8ca67b67e331c23dd78f25c12b6109b5f87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiZDFjNzIxNzZkODQxMDExZjllZTZmZGQ4NWFkYTc4OTFlYjAzNGRlMTQyNzZmMTRhMmNiYWJhMGFjOWY2NzEwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5MjA0MGUwOTVhOTRlMmFkYTc0ZTQyMWYzNzE4NzUxYTkxYTgxMGJmZDY2ZjQ4ZjRlOTM5YzdiNzQ4MGViNjcwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxNDgwNGFmMzFhMDFiMTFhZWVkMmJhMTFkMmFkYzU1ODQ4ZmRiZjBkODU4NzBhZmI1MTc5ZjBlOGE2MmE2YTllIn0"
+          "resource": "repo://src/scheduling/schedules.ts#L237-L348",
+          "version": "repo-lines-v1:sha256:c0a1df14b9f382d149903f82c5236c234a07e298c3e87435f7d10afddd7634a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5N2YxN2Y5MWI3YWYwZmJjYjNlOWU5ZmU3NDgwZDc3ODhkMjExNjdjZWRlZjlmODA0MjhhNGUyMGI1MzIxODMwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NGNmNzM3YzcwMmM3YzNiOTdjNmJhZDk3MDg1MjBmNmI2NDM3YWY5YjZjZmQxMGFlZDBhNTRkZmU4ZmNkZmZmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5ZDEzZDRlNDMzNzQzYjM4Y2VjNjcwNmQxZTBhYmM5MzY0ZTcwY2E1MGNjYTE1MjkzODVlODQ0MDkwMDMwYjIyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiNzA5YjgzYTI3ZTQyZTIwYWFjODM4Y2U3NDdmYjJmMzgxMGE2NDczM2VmYmVmYjAzM2QyNzI5ZWZlMTIwYzRjIn0"
         }
       ]
     },
@@ -91,7 +91,7 @@
       "statement": "The cron CLI parser only accepts the target `all` for pause, resume, and delete; any other target or extra arguments returns a usage error.",
       "evidence": [
         {
-          "resource": "repo://src/cli/commands.ts#L583-L619",
+          "resource": "repo://src/cli/commands.ts#L585-L621",
           "version": "repo-lines-v1:sha256:aaafa859d907ece31edf3ca5047d73f9186586bd24b421fde03e0335b3381c31:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NDk3Mjg4YjQ4MTAzMGE5Nzk3ODEwODM1NjgyMTFiNDQwNDkwZWNlMjEyMjE1NTg3MGY0YzQ3MTNhYmRhNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlZWVmZGQ1MTEzZDk5MDU2ZjFlMTlkZTFiN2Q1YmVkZTZlMGEzMDFmOWU4ZjdiZTRlYWQzZjhmOGRhODY2YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1YmE2NmYwYzI1NjkyNmU4OWZhM2Q4Yjg0YTdjZGI2YjIyZWIyOTEwMGNmODUwMDUyOTEzZjZlY2I2NzNiOGYifQ"
         }
       ]
@@ -232,11 +232,15 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L78-L80",
-          "version": "repo-lines-v1:sha256:9a839067f47beb1ca08c710b71e598b0402cc1fd184fbaffb0641be925ef8a7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc5Yzg4MGY2MmQ0MjI1MzhiY2E4NGNiNTVlY2U4ZmUxMGU5NjU4YjA2MTExNWMzZmFiY2RjN2IzYmVjZjQ0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg2ZTgzZTdmOTYxYjVhN2NhZDhlZWZmZDZhM2Y0MWY4NTczZjBiZWRhODQxZGQyM2YyOTZjNTc5NGVhNGJjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2NkOTNkZDYxY2RiYWRhMDY1NDFjZGMzNzIwZWUxOTU5ZWJlZTgyNGFhNzYwYzliNjljNWFkZDY4Yjk1NDk5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGRlZWVlZTNlMTIwZDlkMTA0Yjc2ZTVjNzFhNjIyNmU0NWMwOTM1Y2I1YzZmMjUxMjJlNTI1N2ZiMWMzODI0MiJ9"
+          "version": "repo-lines-v1:sha256:9a839067f47beb1ca08c710b71e598b0402cc1fd184fbaffb0641be925ef8a7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc5Yzg4MGY2MmQ0MjI1MzhiY2E4NGNiNTVlY2U4ZmUxMGU5NjU4YjA2MTExNWMzZmFiY2RjN2IzYmVjZjQ0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg2ZTgzZTdmOTYxYjVhN2NhZDhlZWZmZDZhM2Y0MWY4NTczZjBiZWRhODQxZGQyM2YyOTZjNTc5NGVhNGJjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2NkOTNkZDYxY2RiYWRhMDY1NDFjZGMzNzIwZWUxOTU5ZWJlZTgyNGFhNzYwYzliNjljNWFkZDY4Yjk1NDk5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTJhMDEwZGE3MWU2MGZhNjQyYTVmYzhkMTZhOGY2MDZiMTVmNzU5YjIzM2Y4ODU1MDg3ZWU2ODQ2MjRmZTVkZiJ9"
         },
         {
-          "resource": "repo://README.md#L264-L264",
-          "version": "repo-lines-v1:sha256:8c14e665e35950919d64b14e39d29156ccabac889d7c08fa09d47ff748f58ec7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMxNGU2NjVlMzU5NTA5MTlkNjRiMTRlMzlkMjkxNTZjY2FiYWM4ODlkN2MwOGZhMDlkNDdmZjc0OGY1OGVjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMxNGU2NjVlMzU5NTA5MTlkNjRiMTRlMzlkMjkxNTZjY2FiYWM4ODlkN2MwOGZhMDlkNDdmZjc0OGY1OGVjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTk2ZDFmZDFlMTA3OTg2YjJlYmM0ZTljZDQ2NGViMmE5MTIzYWMyMTZiMzkzMTI0YWMxNmNhNTdlNjlmYjNlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M4ZWQ0OTRlYTNkMWU4MTgzMzRhNTUzYmE1Y2UxMWU0MGI1YjgyNWY5ZGMwNGM3ZjAzZWFhNTRkZThjZTJmZCJ9"
+          "resource": "repo://README.md#L292-L292",
+          "version": "repo-lines-v1:sha256:f9b464b95b78ecf9a1ded4d63195a0bc15183c4c359d4ff43c68eb0c7b60d763:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjliNDY0Yjk1Yjc4ZWNmOWExZGVkNGQ2MzE5NWEwYmMxNTE4M2M0YzM1OWQ0ZmY0M2M2OGViMGM3YjYwZDc2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjliNDY0Yjk1Yjc4ZWNmOWExZGVkNGQ2MzE5NWEwYmMxNTE4M2M0YzM1OWQ0ZmY0M2M2OGViMGM3YjYwZDc2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQxOTVjMmM3ZTM4MGM2Mjk3NzYwNGJkMWYwZjMyYTMyZTdkM2Q2MjZhZjM3Nzc4NDg1ZDhhZjE1Yjc0NTAzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M4ZWQ0OTRlYTNkMWU4MTgzMzRhNTUzYmE1Y2UxMWU0MGI1YjgyNWY5ZGMwNGM3ZjAzZWFhNTRkZThjZTJmZCJ9"
+        },
+        {
+          "resource": "repo://src/generation/run-state.ts#L53-L62",
+          "version": "repo-lines-v1:sha256:033ac30bd638e7c7578851877d5394d9842967633014af1df8265b42c541e50d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMmEyZjk5NmYwOGU2ODBiZDI5MjEzNWE2ZmE0OTc4YmRhMjZlNjAyZDg0ZjMzY2IxZDU5NDc3NWQ0MzA0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1NjA2NjE0YzQ5YjA4MzI2MWRkOGRmZWJhZjA2ZDNlZDg1NmJlYTA4MzRmNTZhNWZkYjhhN2Q3NWRiYWE2OTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3MDE4NjQzZGJjYzljMjI3NWFkNWE2YjMwY2E2MTA5MmM4M2ExYjFjMzg2N2RiODhjYWFjYTdmYjAxMTY5NGMifQ"
         }
       ]
     },
@@ -273,7 +277,7 @@
       "statement": "The examples/openwiki-update-auto-merge.yml variant requires repository-level setup beyond the canonical example: enable GitHub Allow auto-merge, add branch protection or a ruleset for the default branch gating the generated-docs checks, create a fine-grained personal access token or GitHub App token scoped to the target repo with Contents and Pull requests read and write permissions stored as the OPENWIKI_PR_TOKEN Actions secret, and pin OpenWiki and provider versions. The dedicated token is needed because PRs created with the default GITHUB_TOKEN do not start most pull_request workflows, so required PR checks may never run.",
       "evidence": [
         {
-          "resource": "repo://README.md#L227-L243",
+          "resource": "repo://README.md#L235-L251",
           "version": "repo-lines-v1:sha256:0ff4e4edb16971237e099c5ecf9cd8186dfa4dd4ee61a883ef14df195be858e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjM2VmMTIxMDAzMzRhYzVhNDRhYjYyMmY1OWEzY2EzYTMwOWQxMGQ0NzJmNTc5MjhlNWFlMDlmMTFhYzA4OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZjg3M2RjMGM3NzU5ZTNiMTRmNTcxNzM0YWJjYWNjYWZmNWY4NGE1ZmZmOGM4ODdmOTdkMTdhMjdhY2U5MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzYmExODVlYzVjYTExYzc2YmNlYThmM2EwMWZkNzRkN2I4NDllN2Y4NmUwYmYwZjFhYTk5OGZkZDg5MTE3ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3ZTlhYTkyZDcxYWQ1YmI4ZGIzMjUzNTNjZTdhOGIwZWYxMTI5Yzg4YzEzOTA3MDRmMzA4MzA5NjgxMmY1MjUifQ"
         },
         {
@@ -305,11 +309,11 @@
           "version": "repo-lines-v1:sha256:7df9e13c81a30c0a47445fe18f4db167d84acd1c45abc997f1f7f1c1009e1b6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZThmOWZhNDBlN2JkMDQ5OWQxYzBkODNmZDc1OGFhODViMzA4NDJkYmQ2MWYwZWE2YjdhZTEwZWZlYzc2ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZjhiODAyNzQxYWZjN2ZiMzg0MGZlY2RjNDNkN2Y4ZTQwMjNiYmZjYjViN2VjNjVlZTA4ODc5OGQ4NTE3MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1NWQzOGExNGQwZmVhMDRhMWRhZWUxMDM0MGNmMzhlMjc0N2VjYjkyMzBhNWU1ZTFlYzU3MDlmODU2N2Q1Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzNTA5NTljNWMxZTQ2NTg1ZDk2MjVjY2Q1ZjUyMzZmYTgyZjI1ZTdlMWMwODg2MjY2Mzk1NTU1ZTYxZTI2YTEifQ"
         },
         {
-          "resource": "repo://README.md#L296-L296",
+          "resource": "repo://README.md#L338-L338",
           "version": "repo-lines-v1:sha256:c55dbcf1c532eae193d3b1e09d113a09398ce60bcf46ef08b2af290a50ef5c52:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU1ZGJjZjFjNTMyZWFlMTkzZDNiMWUwOWQxMTNhMDkzOThjZTYwYmNmNDZlZjA4YjJhZjI5MGE1MGVmNWM1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU1ZGJjZjFjNTMyZWFlMTkzZDNiMWUwOWQxMTNhMDkzOThjZTYwYmNmNDZlZjA4YjJhZjI5MGE1MGVmNWM1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmE2NTYxZmM4ODhkNTdkMDc3MmRlMjEyMDAzNjE4MzVjMTNhNzkzMDQ1MTE1Y2ZlOTk0ZGYyY2UzMTE2ZmU5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M4ZWQ0OTRlYTNkMWU4MTgzMzRhNTUzYmE1Y2UxMWU0MGI1YjgyNWY5ZGMwNGM3ZjAzZWFhNTRkZThjZTJmZCJ9"
         },
         {
-          "resource": "repo://src/config/constants.ts#L1175-L1181",
+          "resource": "repo://src/config/constants.ts#L1189-L1195",
           "version": "repo-lines-v1:sha256:2c2c9c78b16ad027afeb425dff69e42631b01d0bf34a26fed2eefefcbfa869f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRkMjY1ZDk2OWYxZWJlMGNhZmYwMWIyZDNkYWIwZDBkYzcyOWVmZDRiOGVhY2RmMjBlMzQxMGNkYWFkNmM0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQ0YzFjODA3ZTc3ODA1Yzk1NjlkNTg5OTY4NDYyMGEyNjJiY2E0NTQ5ZTMyMDNiMjQ1NjRiNWJmODdhMjRmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM0ZDliODk2OWI0Nzc1MzgxMjNhZjQxNzZkY2JiNTdhOTg3YjIwZGYxMGY3ODk1YzA3MzA0OTcwOWFhZjAyYyJ9"
         }
       ]
@@ -343,10 +347,28 @@
           "version": "repo-lines-v1:sha256:a5b98a2638c3653e9c5fb4bea8f70ee5d8b550e45885f9eb6eee3785b5d24e09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5YWRhNWUzMWM4ZWVmODJkOTI5NmYzYTVmNTQyNmEzN2E0NGQyMTUzZjhkYzVlYWVlM2VlZWFmZTJkZTAwYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwOWY2YzFjNzIxZGFlMTIwNzA1OTVjNzA3NDE4YTYwYjUwNDc3Zjg0YzNiNzcyNjUwMDE0ZmJmYzQ4ZTQ4NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_1dff1a0b12bd4fc4963ffd0227996b24",
+      "statement": "A scheduled CI run can target a custom wiki directory by appending `--wiki-dir <dir>` to `openwiki code --update`; `.openwiki.json` at the repository root records that selection so later runs keep using it, while the shipped examples default to `openwiki/`.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L262-L266",
+          "version": "repo-lines-v1:sha256:cd1bbc51443ceaee83106fab25bce800a558ea414af81f9bcc84cf96cdcf368a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM0ZGQzMWFmZDdiYzY2YmQ1ZGFmNTcxN2VhMTMxMTg0MjE2MDhiODA2NDZhNmVjYWI3NmM0ODVmODE1ZDY3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Q4YWY4OGM0ZjJmMWYzNmZlOTI0YjgyZjhhMzBkZjZkNzM0NWQ4NDY1MGIyNzFhMjVlZGQyMTY4NmEzYTAzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTg0YzI2YTU1ZDQzNTI1ZTFlYjY5ZDQxZDY3OGEyODE1NzdlZmQ4MWEzZTRjM2FhZTUzNzM2ZGI3OTk2OTZiNiJ9"
+        },
+        {
+          "resource": "repo://examples/openwiki-update.gitlab-ci.yml#L17-L18",
+          "version": "repo-lines-v1:sha256:f2038c615db7fd9dfec892da32c38b42c2b823f470c0149c76a570930dfe9d28:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDNiZDQ0ZjI1YTE5MTQ0YjI0ZGRhODU5ZjkyYzU0NDFjMTE0NjAyNDVmNmIxMjcwOTlkZTgxMmE0MDJiNzQwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIxMmFkY2QxNDY2NDNlZjA1MzMzNmNmMzVmN2ExZDAxMmNhOWRhMDI2ZTRlNmQzNzViM2Y1NTE5YWU1MDBkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGY1YzI2MjFjMjg5YzhjNWJhNGRiOTMzM2Q0Y2MzZDAxNGY4NTcxNjQyNTY2NjU0ODAwMGE5YWVhYmVmZDFkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzExMzliZWNkYmNkMDNmNDlhNDk5MjMyMGVkZGU2Yjk0MjQwZjkxN2RhN2QzZGI5MzZjZWFiZGY0YzQ1MjE0OSJ9"
+        },
+        {
+          "resource": "repo://examples/openwiki-update.yml#L35-L38",
+          "version": "repo-lines-v1:sha256:22cf4aa060409e7878dafc16f8fbaefb48987a8a2fc9bc92e0b0f121784a012c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBlOGY5ZmE0MGU3YmQwNDk5ZDFjMGQ4M2ZkNzU4YWE4NWIzMDg0MmRiZDYxZjBlYTZiN2FlMTBlZmVjNzZkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjkxOTRmMjY5NTg4OTBiNzAzMzgyNjg4YTEzYjM3ZWUwYzdiNGU5OWQ5ZTMzY2EzNzE1ZTE5ZWIzMTIxMThjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDZhMzk3NTMyYTk1NjA1N2UzZWUyMjhiMjJmMjA5YjllZDkwOTE4NDZiYWJmMTRkMGU1MzAwMTU4NGUyMWQ1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzMyZDQ3OTNlYmU4YmY5MTg4YjJkZDZiODdiM2QxNzQwYzliMmQxNDBkNGRkMTQ4Y2RkYjRjOWQ0MWZmNDI3YiJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-16T08:06:54.597Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T08:06:26.761Z"
   }
 }

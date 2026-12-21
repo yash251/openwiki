@@ -11,8 +11,8 @@ tags:
   - filesystem-sandbox
   - langchain
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-19T08:04:23.900Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 sources:
   - id: openwiki-source-0ad86abe7202c4e4d6897f34
     resource: repo://src/agent/agent-backend.ts
@@ -56,7 +56,7 @@ sources:
     resource: repo://test/agent/entra-auth.test.ts
   - id: openwiki-source-d485c898eb60ebb173072eab
     resource: repo://test/agent/stream-redaction.test.ts
-generated: { by: "openwiki/0.10.0", at: "2026-12-19T08:04:23.900Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 ---
 
 # Agent Runtime, Models, and Middleware
@@ -71,7 +71,7 @@ For provider setup and credentials see [Model Providers](../concepts/model-provi
 
 `runOpenWikiAgent` splits on output mode and command. Repository `init`/`update` runs are recognized as "repository generation" and delegated to `runNativeRepositoryGeneration` (the OpenWiki page-job runner), which builds the model directly and never constructs the shared DeepAgent graph. Everything else — chat in any mode, and personal/local-wiki commands — runs through `runOpenWikiAgentCore`, which builds and streams the DeepAgent graph described on this page.
 
-The shared graph factory `createOpenWikiAgentGraph` refuses to build for repository `init`/`update`, and the prompt builders throw for that combination too, so those commands are structurally forced down the native page-job path rather than the agent-graph path.
+The shared graph factory `createOpenWikiAgent` refuses to build for repository `init`/`update`, and the prompt builders throw for that combination too, so those commands are structurally forced down the native page-job path rather than the agent-graph path.
 
 ```mermaid
 flowchart TD

@@ -30,6 +30,10 @@ sources:
     resource: repo://src/connectors/sources/hackernews.ts
   - id: openwiki-source-e322f3319b9736ea1a0793af
     resource: repo://src/connectors/sources/langsmith/index.ts
+  - id: openwiki-source-9e541d09b8e52185141cdccb
+    resource: repo://src/connectors/sources/langsmith/repo-config.ts
+  - id: openwiki-source-35df9639b877ace94fd3f3d0
+    resource: repo://src/connectors/sources/langsmith/types.ts
   - id: openwiki-source-208e19767098e36e721f4333
     resource: repo://src/connectors/sources/mcp.ts
   - id: openwiki-source-1f94cd80bf448efe6d61d3ea
@@ -42,22 +46,30 @@ sources:
     resource: repo://src/connectors/tools.ts
   - id: openwiki-source-d66b21ba71e9866a0b433226
     resource: repo://src/connectors/types.ts
+  - id: openwiki-source-85064d6a188fa56bcc282f11
+    resource: repo://src/ingestion/code-mode.ts
   - id: openwiki-source-c6189f89b3f67d0cbf87739f
     resource: repo://src/ingestion/ingestion.ts
+  - id: openwiki-source-3c86ca0bb7fbb79f2be66a2b
+    resource: repo://src/integrations/core/retrieval-tools.ts
+  - id: openwiki-source-4072ea10a7d7d1352adfe32c
+    resource: repo://src/integrations/pi/openwiki.ts
   - id: openwiki-source-14d4f389b56575bb7afd1310
     resource: repo://src/setup/onboarding.ts
   - id: openwiki-source-3644b45ff9c47926aa74026e
     resource: repo://test/connectors/mcp-client.test.ts
+  - id: openwiki-source-f1e0a73e848dccdf387fb34f
+    resource: repo://test/connectors/sources/langsmith/repo-config.test.ts
   - id: openwiki-source-a0cec66bd3bed0c13c668ff0
     resource: repo://test/git-repo-connector.test.ts
   - id: openwiki-source-caa199fea0a0f4f89151a0c8
     resource: repo://test/ingest-all-connectors.test.ts
   - id: openwiki-source-dbb4558a2e1f7159813c79c5
     resource: repo://test/x-connector-stream-isolation.test.ts
-generated: { by: "openwiki/0.10.0", at: "2026-12-19T08:04:23.900Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-19T08:04:23.900Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
 # Source Connectors
@@ -173,7 +185,68 @@ personal/local-wiki mode it exposes:
   connector's `raw/` directory.
 
 Secret values are never returned by any tool; env status is reported as presence
-only.
+only. These connector tools are a **personal/local-wiki** surface only;
+`openwiki_ingest_connector` does not include `langsmith` in its enum, because
+langsmith is a code-mode connector driven by the code-mode run itself (see
+[Code-mode connector driving](#code-mode-connector-driving)), not by the
+personal connector tool set.
+
+### Code-mode connector driving
+
+Personal connectors are invoked on demand through the connector tools above, but
+code-mode connectors follow a different path. `runCodeModeConnectors(repoRoot,
+baseMessage)` in [code-mode.ts](../../src/ingestion/code-mode.ts) runs every
+`code`-mode connector for a code-mode agent run and appends each connector's
+synthesis guidance to the agent's message. It is the bridge between connector
+ingestion and the code-mode generation loop.
+
+The flow:
+
+1. Resolve the repository wiki location (honoring the configurable wiki
+   directory) and compute the ingestion **window** from `.last-update.json`'s
+   `updatedAt` timestamp via `windowHoursSince` — undefined on the first run
+   (or an unparseable timestamp) means "no floor," so the connector bootstraps
+   with its most recent traces.
+2. Iterate every connector in the registry and skip any whose `mode` is not
+   `code`. `langsmith` is currently the only one.
+3. Call `connector.ingest({ repoRoot, windowHours })`. Code-mode connectors read
+   their committed repo config from `repoRoot`; a repo that has not configured the
+   connector skips, so nothing is appended. This is fail-open: a connector that
+   **throws** is skipped with a progress line (`… ingestion skipped.`) and never
+   allowed to break the update it feeds.
+4. For any pull that returns `status: "success"` with raw files, append the
+   connector's `createConnectorSynthesisGuidance(connector)` block to the
+   message.
+5. If no blocks were produced, return the base message unchanged; otherwise join
+   them beneath the base message so the unconfigured-repo noop-skip case leaves
+   the run untouched.
+
+Because code-mode connectors feed the repository's own documentation run, the
+synthesis guidance is written into the agent message rather than surfaced as a
+tool — the run already happened and the agent is told to inspect its dump, not to
+re-ingest. The langsmith guidance instructs the agent to aggregate the
+potentially large dump, treat the anomaly-weighted sample with the right
+interpretation (bucket counts are a biased sample, not fleet rates), ground every
+finding in actually-read source, and never copy raw run inputs/outputs into the
+committed wiki.
+
+### Retrieval tool surface
+
+Distinct from connector ingestion is the read-only **retrieval tool surface**
+that lets a coding agent search an existing repository wiki without a model call
+or generation run. `createRetrievalTools()` in
+[retrieval-tools.ts](../../src/integrations/core/retrieval-tools.ts) defines four
+protocol tools: `openwiki_list_workspaces`, `openwiki_list_wikis`,
+`openwiki_search`, and `openwiki_read`. These are workspace- and wiki-aware
+(via [wiki-workspaces.ts](../../src/linking/wiki-workspaces.ts)): a search resolves the
+current repository's wiki, applies any automatic workspace selection, and — when
+workspaces remain ambiguous — returns `status=workspace_required` with choices so
+the agent can ask the user and retry with an explicit workspace. Errors map to
+bounded `HostIntegrationError` categories (`invalid_input` / `invalid_state`).
+This retrieval surface is what hosts like the Pi extension expose alongside the
+generation lifecycle tools (see [Coding-Agent Integrations](coding-agents.md)):
+`openwiki.ts` registers the four retrieval tools plus the six page-job lifecycle
+tools with Pi, bridging each call over stdio MCP to the OpenWiki CLI.
 
 ## MCP-backed connectors
 
@@ -254,11 +327,70 @@ or HTTP. Key safeguards:
   queries.
 - **hackernews** (`direct-api`, no env): pulls public HN feeds and Algolia search
   results with no credentials.
-- **langsmith** (`direct-api`, `code` mode): pulls recent traces via the LangSmith
-  SDK. It reads committed repo config (workspaces/projects), requires a
-  `repoRoot`, and builds an anomaly-weighted sample (errors first, then latency
-  outliers) capped at 20 traces. Per-workspace/per-project failures degrade to
-  warnings rather than failing the run.
+- **langsmith** (`direct-api`, `code` mode): the only code-mode connector. It
+  pulls recent LangSmith traces via the official SDK, reads its workspaces and
+  projects from a **committed repo config** (see [LangSmith repo
+  config](#langsmith-repo-config)), requires a `repoRoot`, and builds an
+  anomaly-weighted sample (errors first, then latency outliers) capped at 20
+  traces. Per-workspace/per-project failures degrade to warnings rather than
+  failing the run. Unlike the personal connectors above, langsmith is never
+  exposed through the personal connector tools — code-mode connectors are driven
+  by [runCodeModeConnectors](#code-mode-connector-driving) during a code-mode
+  run, not by `openwiki_ingest_connector`.
+
+### LangSmith repo config
+
+LangSmith is the one connector whose configuration is **committed to the
+repository** rather than living under `~/.openwiki/connectors/`, so CI and every
+teammate document the same workspaces and projects. The config file is
+`.langsmith.json`, written inside the repository's configured wiki directory
+(`openwiki/` by default, configurable via `.openwiki.json`'s `wikiDirectory`
+field — see [Code vs Personal Modes](../concepts/two-modes.md)). Its path is
+resolved by `getLangSmithRepoConfigPath(repoRoot, wikiDirectory)` against the
+same configurable wiki root the rest of the wiki uses, and both read and write
+reject a symlinked wiki path via `assertRepositoryWikiPathSafe`.
+
+`LangSmithRepoConfig` is a single `workspaces` array. Each workspace carries:
+
+- `apiKeyEnv` — the **name** of the env var holding this workspace's API key
+  (the key itself is never committed). A LangSmith key is workspace- and
+  region-bound, so cross-region documentation needs one entry per workspace,
+  each naming its own key.
+- `projects` — the LangSmith project (tracing session) names to document; one
+  entry is one source. Only the `name` field is kept; extra keys on a project
+  entry are dropped.
+- `apiBaseUrl` (optional) — a non-default API host for EU/APAC workspaces;
+  omitted for the default host `https://api.smith.langchain.com`.
+
+Because this config is committed and the base URL receives the user's API key in
+an Authorization header, both mutable fields are constrained by allowlists that
+defend against a malicious PR:
+
+- `sanitizeLangSmithApiBaseUrl` returns the URL origin only when it is `https`,
+  carries no embedded credentials, and targets an **official LangSmith host**
+  (`api.smith.langchain.com`, `eu.api.smith.langchain.com`,
+  `apac.api.smith.langchain.com`); otherwise it returns `undefined` so the
+  workspace falls back to the default host. This prevents a committed config from
+  pointing the key-bearing client at an arbitrary host (SSRF or key
+  exfiltration).
+- `sanitizeLangSmithApiKeyEnv` returns the name only when it matches the
+  OpenWiki LangSmith namespace
+  `OPENWIKI_LANGSMITH_API_KEY(_[A-Z0-9]+)?`; otherwise `undefined` so the
+  workspace is dropped. This prevents a committed config from naming an
+  unrelated secret (e.g. `AWS_SECRET_ACCESS_KEY`) and sending its value to the
+  LangSmith host.
+
+`parseLangSmithRepoConfig` drops any workspace that fails an allowlist
+(`apiKeyEnv` or `apiBaseUrl`) or a shape check rather than failing the whole
+config, and copies only known fields so unexpected or prototype-polluting keys
+never take effect. `readLangSmithRepoConfig` returns `undefined` when the file is
+absent or malformed (unparseable JSON), so an unconfigured repo skips cleanly.
+
+At the use boundary the connector re-validates `apiBaseUrl` and `apiKeyEnv`
+before handing them to the SDK client, since the API key rides along in an
+Authorization header. A workspace whose named key env var is unset produces a
+warning (fail-open) so the other workspaces still succeed; a bad project name or
+fetch error becomes a per-project warning rather than aborting the run.
 
 ### Resilient fetching
 

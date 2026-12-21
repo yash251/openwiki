@@ -4,12 +4,18 @@ title: Personal Mode Ingestion
 description: How personal-mode ingestion resolves an ingestion target to configured source instances, pulls connector data within a 24-hour window, and drives per-source agent update runs that synthesize the local personal wiki.
 tags: [ingestion, connectors, personal-mode, local-wiki, agent-run, scheduling]
 sources:
+  - id: openwiki-source-a953060a04ccefcf777de48e
+    resource: repo://src/agent/index.ts
   - id: openwiki-source-6fd9c8ed42336141de43b3c2
     resource: repo://src/agent/okf-middleware.ts
+  - id: openwiki-source-bb14c2efecc5270451683a4b
+    resource: repo://src/agent/prompts/personal.ts
   - id: openwiki-source-3fc16f0371ced4d94330f06c
     resource: repo://src/cli/commands.ts
   - id: openwiki-source-106c72a9cb6dd904077fc747
     resource: repo://src/cli/runners.ts
+  - id: openwiki-source-7d433875b0854d0b8b951be0
+    resource: repo://src/config/openwiki-home.ts
   - id: openwiki-source-3632bcf6292cc01fef69c5b7
     resource: repo://src/connectors/registry.ts
   - id: openwiki-source-0dd970ab1b5ab5ad763ca199
@@ -26,10 +32,10 @@ sources:
     resource: repo://test/ingestion/ingestion-run.test.ts
   - id: openwiki-source-578c3bdefeb989094f3d457f
     resource: repo://test/ingestion/ingestion.test.ts
-generated: { by: "openwiki/0.7.1", at: "2026-10-07T08:10:39.081Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-02T08:07:01.639Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
 # Personal Mode Ingestion
@@ -189,6 +195,22 @@ For a source that reaches the agent step, `runSourceIngestion` builds
 so per-source ingestion update runs land in telemetry the same way CLI update
 runs do.
 
+Because the run is local-wiki, the wiki filesystem the agent writes to is
+rooted at `~/.openwiki/wiki` (`openWikiLocalWikiDir`) and is unaffected by the
+repository wiki-directory feature. The `runOpenWikiAgent` graph resolves
+`wikiPaths` from a `RepositoryWikiLocation`, but in local-wiki mode that
+location is `undefined`, so `wikiPaths` falls back to
+`DEFAULT_REPOSITORY_WIKI_DIRECTORY` only as a default policy object — the
+backend and system prompt are instead rooted at the local wiki directory, not a
+repository. Concretely, `createOpenWikiAgentGraph` builds `wikiPaths = new
+RepositoryWikiPaths(wikiLocation?.directory ?? DEFAULT_REPOSITORY_WIKI_DIRECTORY)`,
+but for `outputMode === "local-wiki"` `wikiLocation` is `undefined`, and the
+middleware's `isWikiMarkdownPath` accepts **every** `.md` file (reserved
+`index.md`/`log.md` aside) when `outputMode === "local-wiki"`, without the
+`wikiPaths.contains(...)` containment check it applies in repository mode. The
+agent therefore writes the whole wiki under the virtual root `/` mapped to
+`~/.openwiki/wiki`, never under a repository's configured wiki directory.
+
 On success the source result is `agent-updated` and carries the `agentResult`,
 `deterministicPull`, `rawFiles`, `displayName`, `connectorId`, and
 `sourceInstanceId`. Any thrown error during the source's run is caught, logged
@@ -213,9 +235,13 @@ the CLI derives its process exit code from whether any result is `error`.
 Personal-mode ingestion uses a fixed 24-hour window (`INGESTION_WINDOW_HOURS`)
 for both the deterministic pull's `windowHours` and the agent's scope framing.
 This contrasts with code mode, where `runCodeModeConnectors` derives its window
-from the elapsed time since the last documented commit via
-`windowHoursSince(await readLastUpdatedAt(repoRoot))` — undefined on the first
-run, meaning "no floor" so a connector bootstraps with its most recent data.
+from the elapsed time since the last documented **run** via
+`windowHoursSince(await readLastUpdatedAt(wikiLocation))`. The
+`LAST_UPDATE_FILE` (`.last-update.json`) stores the last run's `updatedAt`
+timestamp (an ISO 8601 time set when a run completes), not a commit hash;
+`readLastUpdatedAt` returns `undefined` on the first run or when the file is
+absent/unreadable, and `windowHoursSince` then returns `undefined`, meaning "no
+floor" so a connector bootstraps with its most recent data.
 
 ## Focused tests
 

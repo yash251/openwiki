@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7fd33b75346a7746e0a2524bf50de42870922ccd62df85bd2e4c79aebb88921f",
+  "pageVersion": "sha256:21178e822248e8947aec72fae01c9c62681759af7e6e85e36b27f8f1828f54b8",
   "claims": [
     {
       "id": "claim_2c2c25ddb0d546a397521ccdb56c10ed",
@@ -14,15 +14,19 @@
     },
     {
       "id": "claim_2bbb02b7828b4cb9a2ceb26d3bc23df3",
-      "statement": "Personal-mode ingestion runs each source's agent update with outputMode \"local-wiki\", and connector-derived facts are synthesized under confidence labels into local wiki pages rather than being turned into grounded repository Claims (the personal prompts never mention Claim submission).",
+      "statement": "Personal-mode ingestion runs each source's agent update with outputMode local-wiki, and connector-derived facts are synthesized under confidence labels into local wiki pages rather than being turned into grounded repository Claims (the personal prompts never mention Claim submission; the OKF middleware receives claimSources as undefined for local-wiki runs).",
       "evidence": [
         {
-          "resource": "repo://src/agent/okf-middleware.ts#L39-L57",
-          "version": "repo-lines-v1:sha256:d62fcee72c4875485847aa0173a3ff2aea82a3bbfc4814d5d3a37b5e9b79c1c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZDBiNzZkOWM5ZjIwZmY3OWJkMmEyMjZhOGVkOTM2NjRlNDU2NGE4ZjUwODkxZmQ5NzY0OTQ2YzQxZmM3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMTYzZjc3ODZjNDJjYTg4OTI3MGY3NTNhNzgwNjI2NDI2YzAzZjk3M2EwNWFkZWFlZGQ0ZmE0ZDI3MGYwZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxYmUxNGE1MDllOWU4OGZkZjVhMzNiNjNjM2IxOTdiNDU0Y2I3Y2RkZjM5NzQ4MDExMjhhYjdhZTJkMjcxYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4YmYyN2NhMzBlZGQ3MzI1YjAzYTUxZjc5NWIzYjMzZWUwZmNlN2QwZmRmYjUzOTIzNmQ5NDNlZTBiM2I4NWEifQ"
+          "resource": "repo://src/agent/index.ts#L609-L618",
+          "version": "repo-lines-v1:sha256:4751da6f36552479fa5257d5cfddec15075b97fc0f3677c21a106f43d79df156:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmZmZjN2NmNTA2OGVkNWM0MTM4NTI5NTAxMjE1M2M5MDk0OWUyYTlmZWY4NTM0NjJkNWY5N2I3MDkwNmE4NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMzRhOWRmNzc5Yjk1NjZiMDRhZDJiOWU2Y2RkZTNiMWQ1ZTZjMWE4YzhiOTdhYjdjMjhhN2IxM2EzM2JkNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmZDAxN2IwZjY3NTBjODE5ODZjYzNhMWZhNTM2NTdhNjE2MDlmMjZiN2ExZGM4NGFlODYyMTc4NGM4YTg3ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyODkzYzMyYjYwYTRhMWZjNDliMTkzYzdlYzEzYWI5NzVlZTUwYTUzY2QxZjNiYzAyNjcwMzU3NWZmYzkyYmYifQ"
         },
         {
-          "resource": "repo://src/ingestion/ingestion.ts#L177-L190",
-          "version": "repo-lines-v1:sha256:0132b170c3b297344ed3b2f63857100c5c82f53bf10666072b5e68dc1cd5dabd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkZjMzNjcxN2Y5MDQxZmJmOWVhN2ViZTg3MmU4NjNiMTMzYmY2M2U1YzUzYmMxODNlMDM4ZWIxMWI2M2VlZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkZjZjZjNhNjc0NGM0N2U4Yjg5MDg2ZmZmMTNlMTg3ODczZTE5ZDRkOThlMzM0M2NhOTkyODFhMThiZmJhNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZjhmNmM0ZTY5ODA3Mjc5YjQ1YmY0NTE4NjQxMDliNDI1NGM2YjQyZDcxYTE1YTU3OWFjZGY3YzM4N2NlNzcifQ"
+          "resource": "repo://src/agent/prompts/personal.ts#L445-L451",
+          "version": "repo-lines-v1:sha256:716e529f576043ed3b039bef1a4ea6ecdc1180f574a28a381a1fad87c2fe297f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRhYjNmNDFlMjAyMjVmZmVjNTFmYTU4M2NkOTgwNTgwNWNjZjM2Y2M2Y2YxNjZjMDY4YmQ2Y2QyZDJiYmFlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJjODJkNDM5Mzg5ZTdhM2E1ODVkMWVhZTdmNzNmNzE1NmJiZmRjMzNkZTMwZTU0OTIzMDAwNmNhZDExNzMyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTdlZTI0MDA4ZDVhMmUzOTUwMTk2YjY4OWVkMDUzMGNkZDA1NGY5MDFkZjZlNTdhYTJiZDU2ZjBkYzM4ZjQwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGU1YWQ2NTc1ZDlkNjdiMDE4NWJhNjk5YjhiNzc2YmQxYjFiMGNmZmM2YzVjYzMzMTliZDE0YWMwZDBkZDA3MCJ9"
+        },
+        {
+          "resource": "repo://src/ingestion/ingestion.ts#L177-L184",
+          "version": "repo-lines-v1:sha256:9f60ea7834534945c60c1abcb62944901573ba6af08911c73addf32e1b56d496:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RmMzM2NzE3ZjkwNDFmYmY5ZWE3ZWJlODcyZTg2M2IxMzNiZjYzZTVjNTNiYzE4M2UwMzhlYjExYjYzZWVlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QwYWQ3MWE1NGNjZjY0MWUwNTY1MzA0ZmM0ZDg2ZGIxODRiNzMxYWQ2ZjhmMDRiZjhhMjZiZWJhOWZhZjE0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWRmNmNmM2E2NzQ0YzQ3ZThiODkwODZmZmYxM2UxODc4NzNlMTlkNGQ5OGUzMzQzY2E5OTI4MWExOGJmYmE0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDFkYThkMjkxNmNkZjkwYTQ2NGEzYmMyYWQ0NDVlZjE2YWQ5Mzk3MjAxZWVhMjUyMDRiNTM0YjQwODc2YmViOCJ9"
         },
         {
           "resource": "repo://src/ingestion/ingestion.ts#L351-L364",
@@ -91,7 +95,7 @@
       "statement": "The scheduledOnly flag (set by --scheduled) causes resolveIngestionSourceInstances to skip every source unless config.ingestionSchedule exists and is not paused (pausedAt unset), so a scheduled run no-ops when the user has paused ingestion while a manual run always proceeds.",
       "evidence": [
         {
-          "resource": "repo://src/cli/commands.ts#L512-L525",
+          "resource": "repo://src/cli/commands.ts#L514-L527",
           "version": "repo-lines-v1:sha256:611b8e97d45a98d1e9d3cafebe32f7b526f75599723436e36ee51f02e146b18e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwYjBjN2Q1MDhmOTRhNzk1ZWI5MGUwYTE0ZTE2MzFkNzg0OGZiZTI1YmQ0NjAzOWRjYzMwYTZmZTNmYjZkZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyNzUzY2I0ZTdjZTBlMmEzNzZiMWQ4MGNlMzc0MjQwNGYwZDFiOTFjYTMyMzI0MTZlZWQ5Yjg2NDZkZjA1MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5MjE0MDA5MDE1NWYxNWU2ODIzZjEzNTQ4ZjQyNDA5MDk4ODZjNGJjZTIxYjMyMjEwYWNjMjkzNTAzMTMwM2QifQ"
         },
         {
@@ -187,7 +191,7 @@
       "statement": "createConnectorSynthesisGuidance appends per-connector guidance selected by connector id (e.g. Gmail classification, Notion page selection, X saved-context, Hacker News watchlist, LangSmith runtime analysis), and this same guidance builder is reused by code-mode ingestion in runCodeModeConnectors.",
       "evidence": [
         {
-          "resource": "repo://src/ingestion/code-mode.ts#L159-L162",
+          "resource": "repo://src/ingestion/code-mode.ts#L209-L212",
           "version": "repo-lines-v1:sha256:436ed9eede415248d933fcf3e54eb3d26855a6352577fc7a3b650b7f2ab3850e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE5ZTFlMjA2Mjk1ZmJiMDlkNzhmZWNmYTNjNTRiMDcyYjYxNzkzYmQ1MTViZjZjZWQ2ZjIyMDkyMTEyMGY5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQ5ZDMwZjUzZDcwOGUzZWRjNWUzNmNkYWYzZGE2ZmI1ZGQwZGFmNzcxMjkxYmQwM2M4ZjFlZmM2YzE3ODg3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWZhOTkzMjFhZDM2YzAzYzBiYzMzZmFkZjBjNWJiM2NlZjllNzJhNzI1N2Q2MTIxNWU2YjQ5NWFiZWEzMTNiMSJ9"
         },
         {
@@ -239,22 +243,22 @@
       "statement": "runIngestCommand streams text events to stdout, prints a per-source ingestion summary line, and sets a non-zero process exit code when any source result has status \"error\".",
       "evidence": [
         {
-          "resource": "repo://src/cli/runners.ts#L151-L184",
+          "resource": "repo://src/cli/runners.ts#L165-L198",
           "version": "repo-lines-v1:sha256:f33ddf50cb6e30c0585fe81f2383e4348a40f98a639ceb4a811597e9a860c50f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZGY3NGQ5OTVkMTA1ZDA4NzFkNjhjNGQ4MDQ0MGQzMjIwZTI4YzY4NDAzZjFiN2UzZTk0YWVjMWVmMjQxNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjOTQ0ZWQ0YjE5Y2ZhNDE2ZWRiZjlkY2M4MWE5ZGU3ZmJlOGNkMDk5NDdhOGM2YTRmN2ZlMDcxNjFmOWJlZTkifQ"
         }
       ]
     },
     {
       "id": "claim_56f22f91471743e8a32caa7aef618a27",
-      "statement": "Personal-mode ingestion uses a fixed 24-hour window, whereas code-mode ingestion (runCodeModeConnectors) derives its window from the elapsed time since the last documented commit recorded in the update metadata file, using no floor on the first run.",
+      "statement": "Personal-mode ingestion uses a fixed 24-hour window (INGESTION_WINDOW_HOURS), whereas code-mode ingestion (runCodeModeConnectors) derives its window from the elapsed time since the last documented run timestamp (updatedAt in the .last-update.json metadata file, not a commit hash) via windowHoursSince(await readLastUpdatedAt(wikiLocation)); readLastUpdatedAt returns undefined on the first run or when the file is absent/unreadable, so windowHoursSince returns undefined, meaning no floor so a connector bootstraps with its most recent data.",
       "evidence": [
         {
-          "resource": "repo://src/ingestion/code-mode.ts#L129-L158",
-          "version": "repo-lines-v1:sha256:ad8930cbb4775c206f2456fe81367a5cc9fd7dcf08d87a89a1b97aa0903bfe2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYmY5MDhhYTY2MjIwMDMxYzc0MmI1ZWZmOTVjM2IyN2JjYjNiNTkyMDNhYWQxZGM0NDMwMmU0Yjc2MTgzODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2MjVkMTRkNjJmYjk4MGI1OTYyZWE1NDY2OTkwMjQ5Yzg0Yjk0NmI3NTAwNmIwZTI0MjA4NjU3NjYzYjkxMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4MzNlZmE0ZjkxMTViOTlkNmJkYjA3ZTc5ZGJlZGRiMzE2NGRiY2U0MTVhYjllM2NkZjhkNzYyMWZkZTc4YzMifQ"
+          "resource": "repo://src/ingestion/code-mode.ts#L185-L185",
+          "version": "repo-lines-v1:sha256:20956a75776a928cf89d553127a3610f860cb2ba1a356e30ae194d26dc18a72c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA5NTZhNzU3NzZhOTI4Y2Y4OWQ1NTMxMjdhMzYxMGY4NjBjYjJiYTFhMzU2ZTMwYWUxOTRkMjZkYzE4YTcyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA5NTZhNzU3NzZhOTI4Y2Y4OWQ1NTMxMjdhMzYxMGY4NjBjYjJiYTFhMzU2ZTMwYWUxOTRkMjZkYzE4YTcyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FlMDFlZmVlMDJhMDBlODYyODBkM2U5MzUyNGI2ZTQ0NWI0NGRmMWRhOTVjMDY4NDdmMjdkNjFkMzUwMDg4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWJiZTk0MWEwM2U3ZjFmMjlkNjRkNzM1YTc4YmM4MDljYzg5MDk1NThmMzBlNDkxN2Y5ODNhM2FiNDU1YmJmMSJ9"
         },
         {
-          "resource": "repo://src/ingestion/code-mode.ts#L185-L214",
-          "version": "repo-lines-v1:sha256:3d8e3595e82b111f14c7b17676e5e70bd6fc15b89d016a1b5f5f18fb1df0fd13:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2MGQ2ZTMyZmUxYTFmNjhlMDZjZjU0ZmZjOWExMDY2YjEzOGU0YjA2NjE5YzA5YjQ3YmJmMWNjMjRiNTA4YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjODQ1Njg1ODEzYTY5ZGU0YzM1Y2ViMzBhNGZjOTQxMWQ4NzA3MTJmY2MwYzljMWM1NmQ0ZWUyYTdlOWVjOWQifQ"
+          "resource": "repo://src/ingestion/code-mode.ts#L240-L267",
+          "version": "repo-lines-v1:sha256:85c0e1945ec68d56e40651de7b392a66fa5d87a516607b6588bb72076277136a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNGVhYzQ1ZTY0MmJjYjBjOWMyZWZkOTc3YTM2ZWI4MjhlYzVhZTk4NTA4Mjk3ZjhjYzY3YzRjODlkZDYzM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZWE2NmE2NWZiMDc2NTE5MjhmNGM1M2ExNWY2NWE4NjQ1YWE2ZjBiYTMwMDMxOGIzZDljZjk2MzQxYzliMzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3YWJlZTNiZWY4NjlmMzU4MGNlMjlhYmVkMzcyMmZjYWEwOTFkYTQ3NWY1Yzk4YWVhYjdiZTA4MTc4Y2NmYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmOWJjOGNkYjllODliYjEwODg5MDgxMzMwMWNhYmZlODVlMWM3NDQxMjIzZjJlYTk2MzAxYmJjMzA5MmQ1YzcifQ"
         },
         {
           "resource": "repo://src/ingestion/ingestion.ts#L36-L36",
@@ -283,10 +287,28 @@
           "version": "repo-lines-v1:sha256:8d1fdcbd8f48851dc43993c4ef9112415a7c050cba3d4e84e32dee33445344cf:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZmNTVjMmJlMmU0MmU1ZGExNGI0N2FhOGE4YmY4MmEwZGNkMTg2NGRkZGM5ZDRjYjZlYWY5M2Y3ZjM2NDc3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI5OGY1Y2E0MjBlNzNiYzFjNGVmOTYxZmY5Mzk5MTllMTg1YzcwYWEzYmE0YzgwZjA4NDdjMmNlYzBkNGIyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQ2MGQ5NWFkNDQzMmYwMDMzYmY2Zjk4ZGJjZDZkZGNlNzJkN2EyZjkwOGE2NTJmOWI3NDY1MDdhNGUyM2U3MSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_8e52e954b4284a029bdfd37712ff403c",
+      "statement": "Personal-mode ingestion writes to the local wiki rooted at ~/.openwiki/wiki (openWikiLocalWikiDir), which is unaffected by the repository wiki-directory feature: for outputMode local-wiki the resolved repository wiki location is undefined, so the agent graph's wikiPaths falls back to a default policy object while the backend and system prompt are rooted at the local wiki directory, and the OKF middleware's isWikiMarkdownPath accepts every .md file (reserved index.md/log.md aside) in local-wiki mode without the repository-path containment check it applies in repository mode.",
+      "evidence": [
+        {
+          "resource": "repo://src/agent/index.ts#L468-L476",
+          "version": "repo-lines-v1:sha256:af5df907ce944bf72125c49898f1823c790b1f5c3843e65e06cfa2507f39f9a7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFlOGM3ODk2YTk1ZTQ0ZWE2N2ViZTAzMWMyMzI4Zjg5YTE5NWYwYmRiNTAyZWQ5MTZlZjMzMjNkOTljNGIxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U0ZmEzOTI0ODZmMmQ0MTk3NDk4NTdlM2Q5ZTI4MGM2ZTg3MGJhZDA4NDU3NGE2NzcxZDk3MjlkMDg5ZDIxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQyYjg4ZWUyYzJlMWMyYWQ2OGIyNTBiNDYzMjIyYjQ5ZTNjZjNjMmY2ZTllNjQwMWVlMDNmNzRlN2MyMjcxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmE3Njc0MTgxOWQ3NjA5ZGZmMTBlMDc2YWEwYjM1ZGJjMTA0MTczMTMxMTM1MzI1MmNiYWNhNTZjMTNiZWFkZiJ9"
+        },
+        {
+          "resource": "repo://src/agent/okf-middleware.ts#L203-L212",
+          "version": "repo-lines-v1:sha256:33a37b3b3146f9c0fd130592b56a6f85306f1d4842b8806e48e7252dbf167383:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MjE2ZThlOWMwYTFhNjhkMDZjMmZiYWE1ZmQyMTM5NDgyYjhlZmQwYTE5MzE1YjkxNWU2Y2NlODQ5ZDg5ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmODk3ZWIxOWQyM2VmMWViY2YxYmY1MDI5OTU4NzgwYzc5NDM5ZmUwMjIzZWI3YmMyOWZlMjEzNTM1MjdhNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyMjhkZTA3MWVmMTdiMmYzMDdkMjI0NTE0N2U0OGYyZTk5NTNhMmYyYTdhNWI3MDQ2YzZlYWUyY2ZiYzI3YzAifQ"
+        },
+        {
+          "resource": "repo://src/config/openwiki-home.ts#L46-L46",
+          "version": "repo-lines-v1:sha256:6af8347dbde1ce43eaddf8d44f832401c744f18a90aef88f2d1085221269d6ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFmODM0N2RiZGUxY2U0M2VhZGRmOGQ0NGY4MzI0MDFjNzQ0ZjE4YTkwYWVmODhmMmQxMDg1MjIxMjY5ZDZiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFmODM0N2RiZGUxY2U0M2VhZGRmOGQ0NGY4MzI0MDFjNzQ0ZjE4YTkwYWVmODhmMmQxMDg1MjIxMjY5ZDZiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjA2ZmFiZWYyYWI3ZWZjZThlNTZmODg2NjIyOTJjYjdkYzc3NDhlZTQ2ZDFmNTcyNzQxYWVlNmRkMzIzMjhmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTNmMTgxZTdkZjJhMTRmODJhMWNmNjA2YTAzM2FiOTk1NTJiM2IwYWYxZmU2NWExYTJkNDYyMzU4YTRhZmJmNCJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.3",
-    "at": "2026-11-02T08:07:01.639Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T08:06:26.761Z"
   }
 }

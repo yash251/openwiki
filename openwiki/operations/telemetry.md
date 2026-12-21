@@ -1,7 +1,7 @@
 ---
 type: operations-guide
-title: Telemetry and Diagnostics
-description: How OpenWiki's opt-out telemetry pipeline emits a single anonymous run event per init/update run, how failures are classified into a closed error taxonomy, and how secrets and PII are kept out of the payload before it is sent to PostHog.
+title: Telemetry and Tracing
+description: How OpenWiki's opt-out telemetry pipeline emits a single anonymous run event per init/update run, how LangSmith traces are grouped into one thread per run, how the crash guard records escaped rejections, and how structured run events surface to the CLI.
 tags:
   [
     telemetry,
@@ -11,12 +11,19 @@ tags:
     privacy,
     opt-out,
     observability,
+    langsmith,
+    tracing,
+    run-events,
   ]
 sources:
   - id: openwiki-source-fcb06f91f699f462b4d84a90
     resource: repo://src/agent/crash-guard.ts
   - id: openwiki-source-a953060a04ccefcf777de48e
     resource: repo://src/agent/index.ts
+  - id: openwiki-source-6cb3236b8c1412a26d832fcf
+    resource: repo://src/agent/repository-runner.ts
+  - id: openwiki-source-5d1891104d4c886504a5cc7d
+    resource: repo://src/agent/types.ts
   - id: openwiki-source-5f52dc71fb07ef4892914c46
     resource: repo://src/cli/app/app.tsx
   - id: openwiki-source-5c43e3fe562cf274dd6a5564
@@ -25,6 +32,8 @@ sources:
     resource: repo://src/cli/commands.ts
   - id: openwiki-source-106c72a9cb6dd904077fc747
     resource: repo://src/cli/runners.ts
+  - id: openwiki-source-278e7e180eac811fc1a24f7a
+    resource: repo://src/config/constants.ts
   - id: openwiki-source-c6189f89b3f67d0cbf87739f
     resource: repo://src/ingestion/ingestion.ts
   - id: openwiki-source-60556380629632e617d8e7e0
@@ -57,29 +66,36 @@ sources:
     resource: repo://test/telemetry/telemetry.test.ts
   - id: openwiki-source-9ba5e33980ba1f452c6884d4
     resource: repo://test/telemetry/with-run-telemetry.test.ts
-generated: { by: "openwiki/0.10.0", at: "2026-12-19T08:04:23.900Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-19T08:04:23.900Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
-# Telemetry and Diagnostics
+# Telemetry and Tracing
 
 OpenWiki ships an **opt-out**, **anonymous**, **aggregate** usage telemetry
 pipeline. It emits exactly one event — `openwiki_run` — per completed `init` or
 `update` run, carrying the command, outcome, environment provenance, and (on
 failure) a closed-set error classification. No file contents, repository data,
 credentials, prompts, model output, IP address, or personal information ever
-leave the process. This page documents the gating/opt-out model, the single
-run-telemetry boundary, the error taxonomy, the PostHog senders, and the
-anonymity guarantees baked into each of them.
+leave the process. Alongside this product telemetry, OpenWiki's agent runs are
+observable through LangSmith tracing, where a single run's planner and page
+workers group into one thread. This page documents the gating/opt-out model, the
+single run-telemetry boundary, LangSmith thread grouping, structured run-event
+surfacing, the crash guard's last-resort reporting, the error taxonomy, the
+PostHog senders, and the anonymity guarantees baked into each of them.
 
-The module surface is re-exported from `src/telemetry/index.ts`; the important
-pieces are the gates (`gates.ts`), the install id (`install-id.ts`), the run
-wrapper (`with-run-telemetry.ts`), the run-fact bridge (`record-run-safe.ts`),
-the event builder and sender (`senders.ts`, `client.ts`), and the error
-taxonomy (`errors.ts`, `taxonomy.ts`). A last-resort second recording path lives
-outside the module, in the agent crash guard (`src/agent/crash-guard.ts`).
+The telemetry module surface is re-exported from `src/telemetry/index.ts`; the
+important pieces are the gates (`gates.ts`), the install id (`install-id.ts`),
+the run wrapper (`with-run-telemetry.ts`), the run-fact bridge
+(`record-run-safe.ts`), the event builder and sender (`senders.ts`,
+`client.ts`), and the error taxonomy (`errors.ts`, `taxonomy.ts`). A
+last-resort second recording path lives outside the module, in the agent crash
+guard ([src/agent/crash-guard.ts](../../src/agent/crash-guard.ts)). LangSmith tracing
+is not custom instrumentation: it rides LangGraph/LangChain's built-in tracing,
+grouped through the `configurable.thread_id` the agent passes to every stream
+(see [LangSmith tracing and thread grouping](#langsmith-tracing-and-thread-grouping)).
 
 ## Opt-out and gating
 
@@ -178,14 +194,109 @@ attaches the setup fields (`mode`, `provider`, `configuredConnectors` from the
 connector registry) **on init only** — the configuration moment — omitting them
 on updates. Like `recordRun`, it never throws.
 
+## LangSmith tracing and thread grouping
+
+OpenWiki does not write its own tracing instrumentation. LangSmith observability
+comes from LangGraph/LangChain's built-in tracing, which is activated by the
+standard `LANGSMITH_*` environment variables and groups runs into threads by the
+`configurable.thread_id` LangGraph copies into every run's metadata. OpenWiki's
+job is to choose that `thread_id` so a single run — however many agents it
+spawns — reads as one coherent thread in LangSmith.
+
+There are two execution paths, each with its own thread-id policy:
+
+**Standard agent run** (`runOpenWikiAgent` in
+[src/agent/index.ts](../../src/agent/index.ts)). The thread id defaults to
+`options.threadId ?? createThreadId(cwd, createRunThreadId())`. Callers build it
+with `createOpenWikiThreadId(cwd)`, which hashes the resolved `cwd` and appends a
+time-and-random run id to form `openwiki-<sha256(cwd) · 32 hex>-<base36
+timestamp>-<random>` — stable per repository, unique per run. That id is passed
+straight through to `agent.stream({ configurable: { thread_id } })`, so the
+LangSmith thread and the LangGraph checkpointer thread are the same key: a
+resumed conversation reuses its checkpoint under the same trace thread.
+
+**Repository run** (native repository generation in
+[src/agent/repository-runner.ts](../../src/agent/repository-runner.ts)). A repository
+run fans out to one planner worker plus one worker per planned page, each a
+fresh DeepAgents graph streaming independently. To keep all of those separate
+traces under one LangSmith thread they share a single `traceThreadId` resolved
+by `resolveTraceThreadId(run.state.runId)`: the `OPENWIKI_TRACE_THREAD_ID` env
+override if set and non-empty, otherwise the durable `runId` (stable across a
+resumed run). Every worker passes that shared id as `configurable.thread_id` to
+its `agent.stream`. Sharing one thread id across concurrent workers is safe
+precisely because repository workers run **without a checkpointer**, so there
+is no shared checkpoint state to collide on; only the trace grouping reuses the
+id.
+
+```mermaid
+flowchart LR
+    subgraph RR[Repository run]
+        P[planner worker] -->|thread_id = traceThreadId| T[(LangSmith thread)]
+        W1[page worker: A] -->|thread_id = traceThreadId| T
+        W2[page worker: B] -->|thread_id = traceThreadId| T
+        Wn[page worker: N] -->|thread_id = traceThreadId| T
+    end
+    RT[resolveTraceThreadId runId] -.->|OPENWIKI_TRACE_THREAD_ID or runId| P
+    RT -.-> W1
+    RT -.-> W2
+    RT -.-> Wn
+```
+
+Caption: a repository run's planner and per-page workers all stream with the
+same `configurable.thread_id`, so LangSmith groups their separate traces into
+one thread. The shared id is the durable `runId` unless overridden.
+
+Trace **names** make the thread readable: the planner agent is created with
+`name: PLANNER_AGENT_NAME` (`"planning agent"`), and each page worker is created
+with `name: workerAgentName(page, wikiPaths)`, which returns
+`worker agent: <wiki-relative page path without extension>`. So a run's thread
+reads as one `planning agent` trace plus one `worker agent: <page>` trace per
+page, naming each trace by the page it owns.
+
+## Run-event surfacing
+
+Distinct from both telemetry and tracing, OpenWiki surfaces **structured
+run events** to its CLI consumers in-process. These are not sent anywhere; they
+are the agent-runtime→UI progress channel. The `OpenWikiRunEvent` type
+([src/agent/types.ts](../../src/agent/types.ts)) is a closed discriminated union the
+agent emits through the `onEvent` callback on `OpenWikiRunOptions`:
+
+- `repository_progress` — structured native repository-generation lifecycle
+  progress: a `stage` (`planning | generating | finalizing | replanning |
+  noop`), whether the stage `resumed` an interrupted durable run, and the
+  active page coordinates (`page`, `pageIndex`, `pageCount`, `completedCount`,
+  and `inFlightPages` for concurrent workers).
+- `text` — streamed assistant narration, tagged `source: "main" | "subgraph"`.
+- `tool_start` / `tool_end` — bounded tool-lifecycle events carrying the tool
+  `name`, call `id`, and the canonical `page` owning the call (undefined for the
+  planner and non-repository runs).
+- `debug` — emitted only when `options.debug` is on, via `emitDebug`; never
+  shown otherwise.
+
+The agent graph stream is parsed into these events by `parseAgentStreamChunk`
+(and the public-factory `parseStreamEvent`), which routes `tools`-mode chunks
+to tool events, `updates`-mode chunks to assistant text, and `messages`-mode
+chunks to streamed text. CLI consumers attach their own handlers: the print-mode
+runner (`runPrintCommand` in [src/cli/runners.ts](../../src/cli/runners.ts)) pushes
+`text` and `repository_progress` into an output buffer, while the interactive
+shell ([src/cli/app/app.tsx](../../src/cli/app/app.tsx)) feeds them into its run-log
+reducer and live view.
+
+The run-event and trace channels are coupled only through the run they
+describe: the same `thread_id` that groups LangSmith traces is the LangGraph
+checkpointer key for the standard path, and the repository worker that emits
+`repository_progress` events is the same worker streaming under the shared
+`traceThreadId`. Run events are the in-process visibility; LangSmith traces are
+the external observability of the same work.
+
 ## Crash guard
 
-The crash guard (`src/agent/crash-guard.ts`, installed once at CLI startup by
-`installCrashGuard`) is the last-resort recording path for a rejection that
-escapes every `catch` — for example a subagent error surfacing on the
-microtask queue. It is the only place that records an `openwiki_run` event
-*outside* `withRunTelemetry`, so it is why `withRunTelemetry` is the primary
-boundary rather than the sole one.
+The crash guard ([src/agent/crash-guard.ts](../../src/agent/crash-guard.ts), installed
+once at CLI startup by `installCrashGuard` in [src/cli/cli.tsx](../../src/cli/cli.tsx))
+is the last-resort recording path for a rejection that escapes every `catch` —
+for example a subagent error surfacing on the microtask queue. It is the only
+place that records an `openwiki_run` event *outside* `withRunTelemetry`, so it
+is why `withRunTelemetry` is the primary boundary rather than the sole one.
 
 OpenWiki runs one run per process, so a single module-level `activeRun` slot is
 sufficient. The agent registers the in-flight run (`registerActiveRun`) for
@@ -351,6 +462,7 @@ the no-key send path in `client-no-key.test.ts`, and the install-id lifecycle in
 
 ## Related pages
 
-- [Architecture Overview](../architecture/overview.md)
-- [Configuration](./configuration.md)
-- [Testing Overview](../testing/overview.md)
+- [Agent Runtime, Models, and Middleware](../architecture/agent-runtime.md)
+- [CI Scheduling](ci-scheduling.md)
+- [CLI Reference](cli-reference.md)
+- [Quickstart](../quickstart.md)

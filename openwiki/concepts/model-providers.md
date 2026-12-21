@@ -36,6 +36,8 @@ sources:
     resource: repo://test/agent/bob.test.ts
   - id: openwiki-source-21fe6d4741a8225393c37599
     resource: repo://test/agent/create-model.test.ts
+  - id: openwiki-source-572fcc46ddc5284811d920c7
+    resource: repo://test/agent/openai-compatible-stream-retry.test.ts
   - id: openwiki-source-b9187531311f2102b36a4bda
     resource: repo://test/agent/openai-compatible-tool-strictness.test.ts
   - id: openwiki-source-5fc87e9739dab52c4e447110
@@ -46,8 +48,8 @@ sources:
     resource: repo://test/openai-compatible-streaming.test.ts
 generated: { by: "openwiki/0.10.0", at: "2026-12-19T08:04:23.900Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-19T08:04:23.900Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
 # Model Providers and Credentials

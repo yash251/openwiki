@@ -23,6 +23,8 @@ sources:
     resource: repo://src/agent/openwiki-ignore.ts
   - id: openwiki-source-6cb3236b8c1412a26d832fcf
     resource: repo://src/agent/repository-runner.ts
+  - id: openwiki-source-3fc16f0371ced4d94330f06c
+    resource: repo://src/cli/commands.ts
   - id: openwiki-source-278e7e180eac811fc1a24f7a
     resource: repo://src/config/constants.ts
   - id: openwiki-source-c2770ac037a7f4b0116a0dc5
@@ -35,6 +37,10 @@ sources:
     resource: repo://src/platform/diagnostics.ts
   - id: openwiki-source-27fbd70857f0fae28185fe91
     resource: repo://src/platform/windows-acl.ts
+  - id: openwiki-source-242af4858d26d1fea5f91cd7
+    resource: repo://src/repository-wiki/config.ts
+  - id: openwiki-source-5d25ecd98f558445d230232f
+    resource: repo://src/repository-wiki/paths.ts
   - id: openwiki-source-c35800ddf00768a1fa848d13
     resource: repo://src/setup/credentials/persistence.ts
   - id: openwiki-source-76702f01df0808033c14cf17
@@ -45,10 +51,10 @@ sources:
     resource: repo://test/config/constants.test.ts
   - id: openwiki-source-3782823f29993efcdedd20ac
     resource: repo://test/config/env-behavior.test.ts
-generated: { by: "openwiki/0.10.0", at: "2026-12-18T08:05:14.651Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-18T08:05:14.651Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
 # Configuration and Environment
@@ -63,6 +69,15 @@ needs to operate OpenWiki.
 
 Related reading: [Model providers](../concepts/model-providers.md),
 [CLI reference](./cli-reference.md), and [Onboarding](../workflows/onboarding.md).
+
+> **Scope note — repository wiki directory.** This page covers the
+> `~/.openwiki` state directory and `process.env` configuration. Selecting which
+> directory *inside a repository* holds the generated wiki (`.openwiki.json` /
+> `--wiki-dir <directory>`) is a distinct repository-root concern, not an
+> environment or state-directory setting: it is read from a per-repo
+> `.openwiki.json` at the repository root or the `--wiki-dir` CLI flag, never
+> from `~/.openwiki/.env`. See [Repository wiki configuration](./repository-wiki-config.md)
+> for the file format, validation, and precedence.
 
 ## The state directory
 

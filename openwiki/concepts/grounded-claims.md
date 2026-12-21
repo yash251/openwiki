@@ -46,10 +46,10 @@ sources:
     resource: repo://src/okf/claim-sources.ts
   - id: openwiki-source-95484b6dcd037757691dcbb2
     resource: repo://src/okf/claims-verification.ts
-generated: { by: "openwiki/0.10.0", at: "2026-12-19T08:04:23.900Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-19T08:04:23.900Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
 # Grounded Claims
@@ -129,8 +129,13 @@ deferred Claim page — and is left untouched.
 ## Where Claim state persists
 
 Claim state is not stored inside the generated Markdown. Each grounded page has a
-JSON **sidecar** under `openwiki/.claims/`, mirroring the page's path below
-`openwiki/` with a `.json` extension. Sidecars are OpenWiki-owned control state:
+JSON **sidecar** under the configured wiki directory's `.claims/` subdirectory
+(the store joins the resolved wiki root with the `CLAIMS_DIRECTORY` constant),
+mirroring the page's wiki-relative path with a `.json` extension. The path layer
+is directory-aware: `RepositoryWikiPaths` policy is threaded through store,
+session, runtime, and page-job normalization, so a repository whose wiki lives
+below a directory other than `openwiki` still resolves pages and sidecars
+relative to that configured root. Sidecars are OpenWiki-owned control state:
 they carry the persisted schema version, a `pageVersion` hash of the generated
 Markdown bytes, the complete `claims` array, and an optional `verification`
 event.

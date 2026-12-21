@@ -38,8 +38,6 @@ sources:
     resource: repo://src/claims/evidence/repository/resolver.ts
   - id: openwiki-source-638173446de4138fa3a622a8
     resource: repo://src/claims/guidance.ts
-  - id: openwiki-source-d80f123259efa4712b198b63
-    resource: repo://src/cli/startup.ts
   - id: openwiki-source-1197594de038075f3570340c
     resource: repo://src/generation/page-jobs.ts
   - id: openwiki-source-674d6e5badef7368ab04f064
@@ -54,8 +52,8 @@ sources:
     resource: repo://test/generation/page-jobs.test.ts
 generated: { by: "openwiki/0.10.0", at: "2026-12-19T08:04:23.900Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-19T08:04:23.900Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
 # Claims Reconciliation on Update

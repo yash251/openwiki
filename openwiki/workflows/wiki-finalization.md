@@ -10,6 +10,8 @@ sources:
     resource: repo://src/agent/wiki-finalizer.ts
   - id: openwiki-source-0a92e09462f540e5e005c7e4
     resource: repo://src/agent/wiki-link-validator.ts
+  - id: openwiki-source-9697823032111d36e2d4caa9
+    resource: repo://src/agent/wiki-replacement.ts
   - id: openwiki-source-674d6e5badef7368ab04f064
     resource: repo://src/generation/page-manifest.ts
   - id: openwiki-source-7c5ecb56558cc061dab24f9d
@@ -24,10 +26,10 @@ sources:
     resource: repo://src/okf/generated-provenance.ts
   - id: openwiki-source-5835357b69a5869be210533b
     resource: repo://src/okf/index-sync.ts
-generated: { by: "openwiki/0.10.0", at: "2026-12-19T08:04:23.900Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-19T08:04:23.900Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
 # Wiki Finalization and Link Integrity
@@ -198,13 +200,14 @@ other producer-authored Markdown choice remain untouched.
 
 Before links are validated, a repository-mode run rewrites every
 repository-root-absolute Markdown destination to a path *relative to the page
-that links it*. `normalizeRepositoryWikiLinks`
-(`src/agent/wiki-link-validator.ts`) walks every Markdown file under `/openwiki`
+that links it* (resolved against the configured wiki root). `normalizeRepositoryWikiLinks`
+(`src/agent/wiki-link-validator.ts`) walks every Markdown file under the
+configured wiki root (`wikiPaths.canonicalRoot`, default `/openwiki`)
 — concept pages *and* regenerated `index.md` files — and, for each inline link
 whose destination is an absolute path (a leading `/`, or a `repo://`-prefixed
 source locator stripped to `/`), replaces it with the `posix.relative` path from
-the source file's own directory. A link to the repository root itself becomes
-`./`. Only the path segment is rewritten; anchors and trailing slashes are
+the source file's own directory within that wiki root. A link to the repository
+root itself becomes `./`. Only the path segment is rewritten; anchors and trailing slashes are
 preserved, and links already relative or external are left untouched. Edits
 are applied right-to-left within each line so earlier
 destination offsets stay valid, and a file is rewritten only when its content
@@ -429,6 +432,19 @@ model-visible source has since drifted without that drift being recorded. The
 run always completes; drift is reported through the return value and the
 `"interrupted"` checkpoint rather than by re-planning. Any earlier failure
 leaves the run state on disk, so `begin()` can reconstruct and retry.
+
+This finish-time crash-safety is distinct from the init-time atomicity that
+precedes it. `beginRepositoryWikiReplacement`
+(`src/agent/wiki-replacement.ts`) copies the existing wiki to a private
+temporary backup, then clears the wiki root (preserving only the user-owned
+`INSTRUCTIONS.md`) before the init agent sees it. A `SIGINT`/`SIGTERM` during
+that window rolls the backup back so an operator cancellation cannot leave a
+partial replacement wiki; the backup is held until the run state is durable
+(`begin()` commits it once state and interrupted metadata are on disk), after
+which per-page recovery and the finalization gates above take over. Finalization
+itself never touches that backup — `.run.json` removal is the only finish
+operation that discards recoverable state — so the two mechanisms cover
+non-overlapping windows of the same run.
 
 ## Related
 

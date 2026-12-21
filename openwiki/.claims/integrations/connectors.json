@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ad0cc7f2147d733aa872b829bc752242e7c9c932d98bcad27266e04a4fdbc46e",
+  "pageVersion": "sha256:3dccff2c12a48905d86a15e89da68be5de34c1394f9f3e3e4b33f0576a2adc5e",
   "claims": [
     {
       "id": "claim_877c98c88bd841fdb1bcd9de28cb0448",
@@ -95,7 +95,7 @@
       "statement": "createOpenWikiConnectorTools returns an empty tool array for repository (code) output mode, so codebase-documentation runs are never handed connector ingestion tools; the connector tools are wired into the agent from this factory.",
       "evidence": [
         {
-          "resource": "repo://src/agent/index.ts#L518-L518",
+          "resource": "repo://src/agent/index.ts#L556-L556",
           "version": "repo-lines-v1:sha256:7b5743d70b3818e4683d8c4a49f98fba193f8f0c964753a5a2635c123cfa65bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2I1NzQzZDcwYjM4MThlNDY4M2Q4YzRhNDlmOThmYmExOTNmOGYwYzk2NDc1M2E1YTI2MzVjMTIzY2ZhNjViYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2I1NzQzZDcwYjM4MThlNDY4M2Q4YzRhNDlmOThmYmExOTNmOGYwYzk2NDc1M2E1YTI2MzVjMTIzY2ZhNjViYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTgyMzA5ODFkNzcyYWI2NmIxNzYyMzQ1OTk0NTYxNGFmNjQwMGIwOTg0ODJlNTZmYWViMTA2NTBjZWM3MmMyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQwZTJlZGRiOTE5ZDllM2RkMTczOTVhNDlhZWI0NDdlMTMwNWQzZTdjNzQ2ODU2NTk1MjM5NTgzMmM1NTU0MCJ9"
         },
         {
@@ -417,7 +417,7 @@
           "version": "repo-lines-v1:sha256:96fbc3d6d065657f4157c1de8cd546460974bebeda5a7f2933dbce8264bf81f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI2N2Q1ZjZmYzA3Mjk2MDNjNDQ5NmMyNjNmYTkwZmVjMTAwYWIwYjg1ODhkMmRkYjkxNzI3OTY1MzBlNTQwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM1ZTNiZmEyM2Q0N2Q4MTE5NWMxMjEwYjJkMWE0MGY0YTIyZTQwNjY1NzlhNzNmZjBjM2YyZmFhNmMyMTFmNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFiYTU3MTk0ODk0MDVjZjc1ZGYyYTQ4OWNkMjMzZTg0YzM5NTE1MzhlNGE4Y2U3OWI2M2I4M2U3MzJiNTQ4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTM0OGVjNzgxOGRkMjlhODUyODZhNzAwZjJkNTExNzRjYjQyNTkyYjMyMDlhNDVhYmJkZmY3MTk2MjgyMGZmYyJ9"
         },
         {
-          "resource": "repo://src/setup/onboarding.ts#L459-L459",
+          "resource": "repo://src/setup/onboarding.ts#L583-L583",
           "version": "repo-lines-v1:sha256:853b64ec3ca14301d4fdf82c7a2b594a14099ee0aa0466dc7c1bc3e5e8202680:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODUzYjY0ZWMzY2ExNDMwMWQ0ZmRmODJjN2EyYjU5NGExNDA5OWVlMGFhMDQ2NmRjN2MxYmMzZTVlODIwMjY4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODUzYjY0ZWMzY2ExNDMwMWQ0ZmRmODJjN2EyYjU5NGExNDA5OWVlMGFhMDQ2NmRjN2MxYmMzZTVlODIwMjY4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTIwNDBlMDk1YTk0ZTJhZGE3NGU0MjFmMzcxODc1MWE5MWE4MTBiZmQ2NmY0OGY0ZTkzOWM3Yjc0ODBlYjY3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmViZTdmNGQ2YzlkNDQ2YTA2YjVkMDU0MDljN2Y4MDA0ZmNkZmRlYTc2YzQ1NTU0ZTZmYzRhY2Y5ZjI4OTgxOCJ9"
         }
       ]
@@ -473,10 +473,120 @@
           "version": "repo-lines-v1:sha256:a2d5f79b669a762fd36446c4bdb8662288890b78d92ecd21746756bddad2dbb9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxY2FiZGRkZTk3MjhkMzdmMWJhM2I1MDU4NTM3OGU3ZTZiMTZlYzU2ZDk5MDhmZWRmZDk4ZWEyM2Y5YzdlMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzMDZkMzhiZmVkZTBjYmQwZmM4ZGNmODRiZjgxYTc3NDUwMzkwZmM5MzZkODUwZWUwM2NlNjNmMzY2ZDBhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_53c7acb136eb48869a0e80350e9c49ea",
+      "statement": "LangSmith is the one connector whose configuration is committed to the repository (rather than living under ~/.openwiki/connectors/): the config file .langsmith.json is written inside the repository's configured wiki directory (openwiki/ by default, configurable via .openwiki.json's wikiDirectory), resolved by getLangSmithRepoConfigPath(repoRoot, wikiDirectory) against the same configurable wiki root, and both read and write reject a symlinked wiki path via assertRepositoryWikiPathSafe.",
+      "evidence": [
+        {
+          "resource": "repo://src/connectors/sources/langsmith/repo-config.ts#L128-L156",
+          "version": "repo-lines-v1:sha256:53d0001d866ee2e26e5857c7e271c6465bfd4053f0ec4b89798b3dba310b8239:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMWE5ZDhhYjQ5ZDE0NzNjMDNhOGY1OGNkNTNmYWZkNzU2NDljNGZmN2I5OWU1NTg3MDJlNzNiNmFhY2QxNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNzA2NzMzYTVkODVkM2E0NTVmOGI0ZGZiN2FiZmMzNjNjODQ4NDMxYjE0NTNiYWVlZjA5NmJhMmJiYzg2NjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzNjU3ZDkwYmM0YTMzZTc1ODVhZWU1N2I0Nzc3MzAzZDgzYTczMjFjNDYwYTZiMTRhM2Y0YmMzNWJjMGU0ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMTU3Mzc5NDZlOTFiZTgxY2ViYWU4MGQyMTRkN2JhOGJiOTYyN2NkOGNlYjBiMTU2NjUwNzYxODA3NzhmM2YifQ"
+        },
+        {
+          "resource": "repo://src/connectors/sources/langsmith/repo-config.ts#L36-L62",
+          "version": "repo-lines-v1:sha256:f5f8d08176ea5dfe41df85e03d960373aab49ed94bbdad03070b36577455c169:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ZTEwYzY1MTVlZDIxOGZhMmU4MTQ5NjM0ZTBhZjE2NjJkNDg2ZjViZmVhYTk0ZGFjYWM2YmY5OWJlOWQ4MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNDBkMmU5YjJlZmE4NWMyMTYxZjMzMWYxN2ZiMDhhZTM5ZWU0NzU1N2NiNGZjMDkxOWNhMGZkODk0ZWVlMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjOTkxOTdjNDc3ZmQ1Yjg1NDk4NTQ0OTJiOTg3ZjgyY2Q4YjQ2OGNlZGQwNjIyMzA1MmEyN2ZmZGQwNWQ0ZjMifQ"
+        },
+        {
+          "resource": "repo://test/connectors/sources/langsmith/repo-config.test.ts#L252-L276",
+          "version": "repo-lines-v1:sha256:7964f90e83f90e2e485dfc384915fc5eed84c4409715bcb497c9ede415503596:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5NDE5MTE5Nzk5YTUwNDVmOWY5OTkxY2YxZjkxMGE0OGZjYmNlNDU4MmRlMDE3NmM4MzJhNjRhYmM3ZmYzNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4ZjkzZDc0ZjAzZTc4MTI2MzM1MDk4ZThkYmY2ODljZGVmN2RiYTQ1NTQyZjIyMTNjNmJlMTBmNzdlMzliY2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4NDg3OTgxMWIxODlmZGVkYmU4ZDE4OTEzN2YyOGQ3NmZlNzVkNzljOWZiMmRlNDUyOWRlMTc4MjIxYmE2Y2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNWJmNDc5ZTM5NzA5MmEwMTRiNzkzNjc0ZDYzNmQ4ZjMwY2U5OWNiNGI0ZGMyNzkyZGU4MzRjODdlNjRlNzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_354758bc9be6461ba3641f7405d5d101",
+      "statement": "LangSmithRepoConfig is a single workspaces array where each workspace carries apiKeyEnv (the name, never the value, of the env var holding the key — a LangSmith key is workspace/region-bound so cross-region docs need one entry per workspace), projects (LangSmith project names; one entry is one source and only the name field is kept), and an optional apiBaseUrl (non-default host, omitted for the default https://api.smith.langchain.com).",
+      "evidence": [
+        {
+          "resource": "repo://src/connectors/sources/langsmith/repo-config.ts#L10-L35",
+          "version": "repo-lines-v1:sha256:24088b66649440dcf1f005e180ada99964d52d0a6b0c277835cb42a1129fe579:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZjE4MWJmNDQwZTM3MjM1ZGM1NDc2ODkxMDFjYzJhMDVhZDU5ODk4MmIxZWEzMjMxMTA5MGZmYjQyYjAxOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MGY1OGY2ODczZWZhYTkyMjJlZDhmNThhZmIyYTk3YjE4NGNhMmFhMzcyMGE1NGFhZTliOWEzNWVjZDgwYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjYTI5ZjBjNWNjMWY0YjIwYjU5Yzk2ODBlNDg1ZjViMWIzZGVjMzgwY2ZmZTY4YTcyZTk2ZGUwNDlhZWZkOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+        },
+        {
+          "resource": "repo://src/connectors/sources/langsmith/types.ts#L3-L9",
+          "version": "repo-lines-v1:sha256:9caf4d809a805f5920f22694085922550ddceebd7763e26bcb61083b8a56eedf:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjNjNjM3MzZlZDFhMjUwOWY5M2E2ZWY4OGRiZWMyODhkMzcwYjBhZjJjZGNhNWFjMzNhZWIyNzk4MDExZTNlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2VmY2FmZjkxZWU3NjE3OWU5ODQ4ZjRlOTMwYTkxYTg1Nzk3MTE0ODZjMTc5YzcwZjAxNGI0N2IxOTYyOTAyNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1bbfc4bdcd8468d94fa347ea4fed7d4",
+      "statement": "Because the LangSmith repo config is committed and its base URL receives the API key in an Authorization header, both mutable fields are allowlist-constrained to defend against a malicious PR: sanitizeLangSmithApiBaseUrl returns the URL origin only for an https URL with no embedded credentials targeting an official LangSmith host (api.smith.langchain.com, eu.api.smith.langchain.com, apac.api.smith.langchain.com), otherwise undefined (falling back to the default host, preventing SSRF/key exfiltration); sanitizeLangSmithApiKeyEnv returns the name only when it matches the OpenWiki LangSmith namespace OPENWIKI_LANGSMITH_API_KEY(_[A-Z0-9]+)?, otherwise undefined (dropping the workspace, preventing a committed config naming an unrelated secret like AWS_SECRET_ACCESS_KEY).",
+      "evidence": [
+        {
+          "resource": "repo://src/connectors/sources/langsmith/repo-config.ts#L48-L103",
+          "version": "repo-lines-v1:sha256:77c1f27eae34e5cc44de2d6a07c5d1c0343f8dcb6de732dbd851838de83d66e6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZDMxZDg0ZDZkNzQxMWM3ZjkwYzdmNjhmYTQ5YTYyNTQ4ODFiM2MwMmNlMjk5YzczZTJkNGY1ZjVkMmQyY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiZDRiZTVmMzMwMjZlM2IzZTExNjUwZDNlYjc0M2E5Yzk1MzVhMjU1N2NiNjYwYzZiNWRmMmI4OTU4NjlkNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxMTI4ZjQ5YzRiNmNlNTE2MjNlNTkzODdmYWFmZGFhMWQzZDQxNzY1MzBiMGE1Yzk1Nzk5NDZlMjdlYWE1ZjIifQ"
+        },
+        {
+          "resource": "repo://test/connectors/sources/langsmith/repo-config.test.ts#L138-L194",
+          "version": "repo-lines-v1:sha256:c73eeb073f8b8eae7790fd7473c965e33c472c6fae5e7570c2288c21db98c5ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNDY5MmJlODI3MGEwZTQ2NGRhMjNkNDk2YzQyZTIzYTU4YmVmMGU1NWRkYmU5MDliMmU4OTZmNjg5NDZlNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExMzRiZDRmODY2YTFlNmNkMTk0ZWU5YWVlNjA5MTRkODkxNGM5MTI2NDE2YjE5ODc3OGE1M2U1ZDAzMTY4OTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxZjBkZjFjMGI4NDM0ZjlmODg1ZWI0MzYyODI4NTU4NzRiOTQ1Y2NlYjY4MGM2ZWZhOTUxOTc5ZmY1NDM5YzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4684da2f4fc647c18256fc54eef1b34f",
+      "statement": "parseLangSmithRepoConfig drops any workspace that fails an allowlist (apiKeyEnv or apiBaseUrl) or a shape check rather than failing the whole config, copies only known fields so unexpected or prototype-polluting keys never take effect, and readLangSmithRepoConfig returns undefined when the file is absent or malformed (unparseable JSON) so an unconfigured repo skips cleanly; the connector re-validates apiBaseUrl and apiKeyEnv at the use boundary before handing them to the SDK client, and a missing key or bad project becomes a warning (fail-open) rather than failing the run.",
+      "evidence": [
+        {
+          "resource": "repo://src/connectors/sources/langsmith/index.ts#L158-L219",
+          "version": "repo-lines-v1:sha256:8e906a074f061622e4871d3d22932c60f85b230dfa894be70a75c2b02439b4ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2N2RhYzIyN2ZlMDhhOTJkYzBmOTczYzNlODljN2UyNzk5ZTc0NDVhZWQxMmJmY2EyNTZkODUwOTdmOTFlYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZjExMWI1MjU0NGMyOWZlZDhlODRmNGVhNjE4NDRkNDM5Mjc5ZDA4NzQ1NTkyNGIxNGUwY2Y4OThkNDgyMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3ZGY2OGQ0ZWI0MDE0ZWE4N2M5YWU1YThiMjAxNTM0ZWIwZDMxNGM0MDVhMTY2MzAxMmVmYzM3YzZmYjJlZTQifQ"
+        },
+        {
+          "resource": "repo://src/connectors/sources/langsmith/repo-config.ts#L105-L126",
+          "version": "repo-lines-v1:sha256:ff92ded32360a63238f4b46a34eed6c62ed6c53fca1d1d270e1699ab996a9adb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0YjE0NTlmOWUwMjk1MGVkZGFhZjY4ZTYxZjAxZDkwOGZmNWIwMjFiNTJkODIzZTY3ZTEzZDE3MmU0ODRiYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2NjdiMmU0YWE4NTBlMWNjNWU3OTE5YjdkMWQ0ODQwNjBmY2JjNGQ3NGRiNTIzMGU3YzczYjdjZDNmMDBmMWMifQ"
+        },
+        {
+          "resource": "repo://test/connectors/sources/langsmith/repo-config.test.ts#L196-L227",
+          "version": "repo-lines-v1:sha256:57237cdd5a5ac1b7da5f8d7ac82852bb8ef93da2bd83f1eb0cb97fc7a18169c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NDc3Zjg5ZTc2NjRkNzY0OTMwOGFlMDBmYzljMTlkZDNjNjcyOThlM2Q4NWJiNjRjODU3ZjIyMTY4Njk0N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliN2MwNjU0Njk4YWVkZTFjZTkyZjMzMTZjOTY1ZjU4ODA1M2UwNmVmOWUyZmY2YTI5ZDM4YWIyMDc0NDQ3Y2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0OGIzNmQ3NzE5OWRkMjY4YTkyMDBlNjQ3MWY1ZTMwNGUxMzcyNTQwZmY3YzlhZjQ2M2FkNzlhMjY1MmI5ZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6e81d02ea244d3c9d89541d334bf8fd",
+      "statement": "Code-mode connectors are driven by runCodeModeConnectors(repoRoot, baseMessage), not by the personal connector tools: it resolves the repository wiki location, computes the ingestion window from .last-update.json's updatedAt (undefined on first run/unparseable means no floor so the connector bootstraps with most recent traces), iterates only code-mode connectors (langsmith is the only one), calls ingest({ repoRoot, windowHours }), appends createConnectorSynthesisGuidance for any success pull with raw files, and is fail-open (a connector that throws is skipped with a progress line and never breaks the update); when no blocks are produced the base message is returned unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://src/ingestion/code-mode.ts#L172-L220",
+          "version": "repo-lines-v1:sha256:26a1558f28b487d7d13b354046ebffc36e8784b341121e9a00bd5f574cd872aa:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0OWNiZTI5M2VhZjk0NzBjMTY4MzQxMzMxOGQzOTI1OTcyOTAzMWYzMDk4NjI2ZjRkNTExMGI3Y2MxYjZlNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmNDE0MWExZGMxMTFiNzVlMzlkNzAwZTVjZjNlMjk2YjI1N2M0ZmZmNjJkMWNhMjIzODUzYTI1MzBhNjI0MGEifQ"
+        },
+        {
+          "resource": "repo://src/ingestion/code-mode.ts#L229-L244",
+          "version": "repo-lines-v1:sha256:300725c0c53e0df69887cd61b66b1e95a6ef35936113bc6a3db0009de7b3ee5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NWRkN2RjYTRhOWY4ZGI4NTQyMTU3ZGJiYzQ2YjQzZjc2Nzk4MjRiNGNjZTVlYmE2NTkzZGQ3NjUwZjk3MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2YzA1NjU5MGQ1OWIxM2M0MTZkMzYyMzBiOTM5N2VlMDA4MDUwNDA0OGEyMDUxM2VkOWI3YzY2MTVlMDMwMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNmYzYTE2OGU3NzIyYTFkYzhmYmVhMWU4YmEzOGVmNDhhNmI2NjhhMjdjY2IxYWZiMDM3ZmM2YmNlZjU2YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd42e558e2ab45aa9ebc9624c1d2c3f8",
+      "statement": "The personal connector tool openwiki_ingest_connector does not include langsmith in its connectorId enum (only custom-mcp, git-repo, google, hackernews, notion, slack, web-search, x), so langsmith is not invocable through the personal connector tool set; it is reached only via the code-mode run driver.",
+      "evidence": [
+        {
+          "resource": "repo://src/connectors/tools.ts#L103-L119",
+          "version": "repo-lines-v1:sha256:10c0714935339ae53076766e647f48615207c6aaf9553396769866c33c82651b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyN2NmNjFkMzgxZTRiNmE0ZjU0MDI5ODY5N2U5Y2U0MTljOGU4ZTY2OGMzN2I4YjZmNTA1ODUxNzg5Nzc5NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYjIxYjRmMzM1NjUzNDM4MjJjOGI3YTdhOTAyNzllNzZhZTlkYzljY2ZmNGM3OTRkOTIwYjNjZTNkNzE5NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNTU3YjQ4ZDQ4NGE5Y2RhYzFkZDlkNzBjYjMyZTM5NmJlZDFmNWQzMmM3ZmM3MzI0YTQ0ZmY1MDViMmU2NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZTBkMjYwMTIzM2ZjNWJjMzRlOTIzYWNjZGVmNTQxYTUyNzU4YzNiZDRjNGZhNDBlNzg0MWVkNjkwMzc4ZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8bfac8cb2c9b4eb49c255c3a6630ba0c",
+      "statement": "createRetrievalTools defines a read-only repository wiki retrieval tool surface separate from connector ingestion: openwiki_list_workspaces, openwiki_list_wikis, openwiki_search, and openwiki_read, which are workspace- and wiki-aware via wiki-workspaces.ts (a search resolves the current repository wiki, applies automatic workspace selection, and returns status=workspace_required with choices when workspaces remain ambiguous) and map expected failures to bounded HostIntegrationError categories (invalid_input / invalid_state); the Pi extension registers these four retrieval tools plus the six page-job lifecycle tools, bridging each call over stdio MCP to the OpenWiki CLI.",
+      "evidence": [
+        {
+          "resource": "repo://src/integrations/core/retrieval-tools.ts#L134-L188",
+          "version": "repo-lines-v1:sha256:abd24c6162f1c96d1ebefaad764248fe93a2cc3107a83620c218992caff4de5a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MjIwMWFiNWY2NDM3OGU3YjNhYzE4OGY3YzUzNjc2ZjcxZTA4NmFmMDBlZmQ1ZjFkNWUzMzU1NTQzYzY4ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyMDcxYzA1NDA2NTAxNTcyY2MxYzU3MDA2ODc0MzZlYWY3MGNlZjJkZDNkOTI4NDhjY2VkMTlhODNlMWIzZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMjFmMzNkNjQ1YTI3MWM5MjM0MmM0Yjk3MDUxMzUwYTc2MzhmZDVhZWNiYmQ1NjJkNTkyZjE3ZTYwMWQ2YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViYjkyYmFkYTVkY2E4ODU0MGY2MzZkMWQ2ZGI5NmFhNTBkNDg1NjRjMGQxN2Q1NzM5ODZmMDJiNThjZjgzYTIifQ"
+        },
+        {
+          "resource": "repo://src/integrations/core/retrieval-tools.ts#L204-L237",
+          "version": "repo-lines-v1:sha256:58743dd081306c7313449dbe35e0bbd36125f1e845214359db676723ee98e999:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MTkyYmMwNTAxODUzYTBkMDU2NDcwYjNhNTcyN2EyZGY5MGEyOWVlNGNiZmFmOTQ5NGMwZGI3ZDZlZmQzMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlYjM3N2Q3Mzg0YjZjYzhkMTQ4YzE1ZWQ5MTQ0OGIwMjYxOGQ1ZjdkOWE5NTE1N2U2NjMzODIzNjQxZTk1MjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/integrations/core/retrieval-tools.ts#L33-L46",
+          "version": "repo-lines-v1:sha256:35a99e7b5fcdec8d68d493fc464d8e2842bd324b9a0eb195ea796bf20f3bb309:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmM0MTRiNTRjZjg2ZGZiNGY5MGRmZTdkN2JkYmZhNjY2YjdkZGRkMzJmMTI4NmYyMzBhNWI1MzI0MTgxOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMmRjNTQ5M2E1ZmQ4Mzk5MWUzNjVjMmJhNjRkMDBkYWE4NDQzYWIxYWJjODAyZGRhZDFkOTNiNmJhZTAwZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0YTM5Zjc1NzI3YzdhZThkMjBlZDIwYTdlNzEyZDkzOTRmMzk4ZTg1Y2NhOGEzNzc1N2Y0ZGI5OTJiZTE1ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhYWJlZjM1ZDQ1ZWVmZWY3ZGVhMDZkMzA1MWRhMjhmZTA3NDdmMDg0ZWRhNWNlMzk3YTAzNDI3OTdiNTlmYmIifQ"
+        },
+        {
+          "resource": "repo://src/integrations/pi/openwiki.ts#L42-L103",
+          "version": "repo-lines-v1:sha256:9b6fbe0bc8b48b7ff79475a9745d7d0a9fa9a5f31dca614895213ebc44a476e1:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYWE1MTQwYTY0ODQzMGU2NjI1NWZiMmZjODczNzJkMDk4NjU3M2U3MmEwZGZmM2U2NWRjOTI3YjU1YjMwMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxMTFmMjM5YWM2NWM5ZmVjZDRmNzk3NWQ0ZWUwYzY3N2I1OGE4ZWE2Nzg1MmVhMjVkMjc5MjM5MjUxOGQyZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0NzZiNGRmMjg0NWY2OWYxZTc2MDlkMjU5NjQ2NWJlZDE5ODJlNjM2MmQyMzk1MzI4NmYyZmY5ZWUwNjc1NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiYTJmN2E2NTY5MjdjMGYzYjVlMjk4ZDM5NzYxMTU5OWQ1ODk5YzgwMzUyY2I4MWVhMWRlMTczOTIyZmY3ZmYifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.10.0",
-    "at": "2026-12-19T08:04:23.900Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T08:06:26.761Z"
   }
 }

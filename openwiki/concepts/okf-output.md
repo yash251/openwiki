@@ -4,11 +4,13 @@ title: Open Knowledge Format Output
 description: How OpenWiki produces OKF v0.3-compliant pages — validated YAML frontmatter, code-owned generation provenance, synchronized directory indexes, and Mermaid diagrams that are validated and degraded before they reach a renderer.
 tags: [okf, frontmatter, provenance, index, mermaid, wiki-finalization]
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-19T08:04:23.900Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 sources:
   - id: openwiki-source-adcadc660c1888613ec50f9a
     resource: repo://src/agent/wiki-finalizer.ts
+  - id: openwiki-source-0a92e09462f540e5e005c7e4
+    resource: repo://src/agent/wiki-link-validator.ts
   - id: openwiki-source-1324a62ac93d0625148b498e
     resource: repo://src/mermaid/dom-shim.ts
   - id: openwiki-source-4fbeebe90bb8c6910ecd1b3d
@@ -27,7 +29,7 @@ sources:
     resource: repo://src/okf/index-sync.ts
   - id: openwiki-source-4a038504622ac182ad669f20
     resource: repo://src/okf/version.ts
-generated: { by: "openwiki/0.10.0", at: "2026-12-19T08:04:23.900Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 ---
 
 # Open Knowledge Format Output
@@ -260,6 +262,91 @@ translated prose. `resolveIndexLabels` and `resolveConceptTypeLabel` look them u
 from curated per-language tables keyed by BCP-47 tag, trying the full tag, then
 the primary subtag, then falling back to English — so an unlisted or malformed
 language degrades to English headings deterministically and without a model call.
+
+## Repository link normalization and validation
+
+In `repository` output the agent authors links against the repository root
+(wiki paths written as `/openwiki/...` and source paths written as
+`/src/...`, or their `repo://` form). Real consumers — a coding agent reading a
+page from its own directory, GitHub's Markdown renderer (which treats a leading
+`/` as relative to the `github.com` domain, not the repository), and local
+viewers — all resolve links *relative to the page that contains them*. To bridge
+this gap, the finalizer rewrites repository-root destinations into page-relative
+paths before validating them.
+
+`normalizeRepositoryWikiLinks` (the `link_normalization` step, run only in
+`repository` mode) walks every non-reserved Markdown file plus the directory
+indexes under the configured wiki root. For each file, `normalizePageLinks`
+recomputes every inline Markdown link's destination relative to the *page's own
+directory*: it resolves `repo://` prefixes to a leading `/`, takes only
+absolute (repository-rooted) or external destinations as candidates, and
+replaces the path portion with `path.posix.relative(directory, target)` —
+preserving a trailing `/` for directory links and emitting `./` when the target
+is the page's own directory. Links are rewritten right-to-left so earlier
+column offsets stay valid, and a file whose links are already page-relative is
+left unchanged. This is why wiki pages should be written with repository-root
+paths (for example `[Model Providers](/openwiki/concepts/model-providers.md)`
+or [Repository runner](../../src/agent/repository-runner.ts)) and never with
+hand-computed `../` paths: OpenWiki converts them to page-relative paths during
+finalization.
+
+`validateWikiInternalLinks` (the `link_validation` step, run in both modes)
+then checks every relative internal link against the backend filesystem and
+stamps broken ones in place rather than failing the run. It skips image links
+and anything inside fenced code or inline code (those regions are masked out so
+code-only link syntax is never treated as Markdown). A broken link is preceded
+by an HTML comment beginning `openwiki: broken internal link` carrying the href
+and reason, so a later update run can find it inline and repair it; existing
+stamps are cleared before each pass so a fixed link leaves no residual comment.
+External links (those with a URI scheme or protocol-relative `//`) and bare
+empty hrefs are ignored.
+
+Targets are checked for existence against the whole repository, not just the
+wiki subtree — a wiki page may legitimately link to a repo file — but a link may
+not climb above the backend root. `resolveRepoLinkPath` resolves relative paths
+against the source page's directory and returns an `ABOVE_ROOT` sentinel when
+excess `..` segments would escape the root, which the validator flags as
+"climbs above the repository root" (or "wiki root" in `local-wiki` mode). In
+`repository` mode a root-absolute path below the configured wiki root is flagged
+outright before existence is checked: it happens to resolve against this
+validator's repo-rooted backend, but no real consumer reads it that way, so it
+is reported as root-absolute and the author is told to use a path relative to
+the file instead. In `local-wiki` mode the backend root already *is* the wiki
+root, so a root-absolute path there can be the consumer's intended convention
+and is left unflagged.
+
+Heading anchors are validated only against Markdown targets. Directory anchors
+and GitHub line anchors (`#L10`, `#L10-L20`) are out of scope and never flagged,
+even on Markdown targets. Anchor slugs follow GitHub's rules exactly: headings
+are lowercased, punctuation removed, whitespace replaced per character (not
+collapsed), and Unicode letters, numbers, and combining marks kept, so
+`A & B` slugs to `a--b` and a valid `#a--b` anchor is not falsely flagged.
+Duplicate headings append `-1`, `-2`, … as GitHub does.
+
+```mermaid
+flowchart TD
+    A["scan markdown files"] --> B["for each link"]
+    B --> C{"external or empty?"}
+    C -->|yes| Z["skip"]
+    C -->|no| D{"root-absolute in repository mode?"}
+    D -->|yes| E["flag as root-absolute"]
+    D -->|no| F["resolve relative to source dir"]
+    F --> G{"climbs above root?"}
+    G -->|yes| H["flag as above root"]
+    G -->|no| I{"target exists?"}
+    I -->|no| J["flag as missing file/dir"]
+    I -->|yes| K{"markdown anchor?"}
+    K -->|no| Z
+    K -->|yes| L{"anchor exists in target?"}
+    L -->|no| M["flag as missing anchor"]
+    L -->|yes| Z
+    E --> N["stamp broken-link comment above link"]
+    H --> N
+    J --> N
+    M --> N
+```
+
+Link validation checks existence and anchors, then stamps broken links in place.
 
 ## Mermaid validation pipeline
 

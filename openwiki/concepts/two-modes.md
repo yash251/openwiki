@@ -1,8 +1,11 @@
 ---
 type: concept
 title: Code vs Personal Modes
-description: How OpenWiki chooses between code mode (a repository wiki written to openwiki/) and personal mode (a knowledge brain written to ~/.openwiki/wiki), including mode selection, state directories, and which capabilities apply to each mode.
+description: How OpenWiki chooses between code mode (a repository wiki written to a configurable directory) and personal mode (a knowledge brain written to ~/.openwiki/wiki), including mode selection, state directories, and which capabilities apply to each mode.
 tags: [modes, cli, configuration, repository-wiki, personal-wiki, output-mode]
+verified:
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 sources:
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
@@ -14,8 +17,6 @@ sources:
     resource: repo://src/agent/prompt.ts
   - id: openwiki-source-5d1891104d4c886504a5cc7d
     resource: repo://src/agent/types.ts
-  - id: openwiki-source-69abc6f0f641147820a274bc
-    resource: repo://src/agent/utils.ts
   - id: openwiki-source-5f52dc71fb07ef4892914c46
     resource: repo://src/cli/app/app.tsx
   - id: openwiki-source-3fc16f0371ced4d94330f06c
@@ -34,22 +35,22 @@ sources:
     resource: repo://src/integrations/core/begin-view.ts
   - id: openwiki-source-3c86ca0bb7fbb79f2be66a2b
     resource: repo://src/integrations/core/retrieval-tools.ts
-  - id: openwiki-source-58835b77ce38a0dd1fed8d09
-    resource: repo://src/integrations/core/session-manager.ts
   - id: openwiki-source-eab9328975981f427c4218d0
     resource: repo://src/integrations/mcp/server.ts
-generated: { by: "openwiki/0.7.3", at: "2026-11-04T08:06:10.698Z" }
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-04T08:06:10.698Z
+  - id: openwiki-source-242af4858d26d1fea5f91cd7
+    resource: repo://src/repository-wiki/config.ts
+  - id: openwiki-source-5d25ecd98f558445d230232f
+    resource: repo://src/repository-wiki/paths.ts
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 ---
 
 # Code vs Personal Modes
 
 OpenWiki runs in exactly one of two modes per invocation. **Code** mode documents
-the current repository and writes the generated wiki into `openwiki/` inside that
-repository. **Personal** mode maintains a personal knowledge brain from connected
-sources and writes it into the local wiki directory under the OpenWiki home
+the current repository and writes the generated wiki into a configurable
+repository wiki directory (`openwiki/` by default) inside that repository.
+**Personal** mode maintains a personal knowledge brain from connected sources
+and writes it into the local wiki directory under the OpenWiki home
 (`~/.openwiki/wiki` by default). The mode chosen at parse time flows through the
 run as an internal _output mode_ that determines the working directory, the wiki
 layout, which tools are available, and whether grounded Claims apply.
@@ -74,7 +75,7 @@ flowchart TD
   RunMode -->|"personal"| PersOut["outputMode = local-wiki"]
   CodeOut --> CodeCwd["cwd = repository root (process.cwd)"]
   PersOut --> PersCwd["cwd = ~/.openwiki/wiki"]
-  CodeOut --> CodeLayout["wiki under /openwiki, grounded Claims, docs-only writes"]
+  CodeOut --> CodeLayout["wiki under configured dir (openwiki/ default), grounded Claims, docs-only writes"]
   PersOut --> PersLayout["wiki at root, connector tools, no shell execute"]
 ```
 
@@ -151,13 +152,33 @@ The resolved mode drives where the run reads and writes:
   (`process.cwd()` by default) in `code` mode, and the local wiki directory
   (`openWikiLocalWikiDir`) in `personal` mode.
 - **Wiki content root.** In `repository` output mode the generated wiki lives
-  under the `openwiki/` subdirectory of the repository; in `local-wiki` output
-  mode the wiki _is_ the root of the local wiki directory, with pages written
-  directly under `/` (no nested `/openwiki` directory).
+  under the configured repository wiki directory, whose canonical root is
+  `/<directory>` in the model's virtual filesystem. The directory defaults to
+  `openwiki/` but can be overridden (see [Repository wiki
+  configuration](/openwiki/operations/repository-wiki-config.md)). In `local-wiki`
+  output mode the wiki _is_ the root of the local wiki directory, with pages
+  written directly under `/` (no nested `/openwiki` directory).
 
-The agent prompt reflects this: in `local-wiki` mode the virtual `/` root is the
-local wiki directory and pages are written at the root, while in `repository`
-mode `/` is the repository root and the wiki lives under `/openwiki`.
+The agent prompt reflects this. `formatRuntimeRootInstruction` tells
+`local-wiki` runs that the virtual `/` root is the local wiki directory and
+pages are written at the root, while `repository` runs are told `/` is the
+repository root and the generated wiki lives under the configured wiki root
+(for example `${wikiPaths.canonicalRoot}/quickstart.md` and
+`${wikiPaths.canonicalRoot}/architecture/overview.md`).
+
+### Configurable repository wiki directory
+
+In code mode the wiki directory is not fixed to `openwiki/`. Before the run,
+`resolveRepositoryWikiLocation` resolves the directory in this order of
+precedence: a `.openwiki.json` file at the repository root (its `wikiDirectory`
+field), an explicit `--wiki-dir` option, or the `openwiki/` default. The selected
+directory is wrapped in a `RepositoryWikiPaths`, whose `canonicalRoot` (the
+`/<directory>` virtual path), `quickstartPage`, and `instructionsPage` are then
+shared by the prompt, backend write boundary, Claims-state checks, and finalizer
+so every component agrees on the same wiki location. Passing `--wiki-dir` in
+`personal` mode or for a `chat` command is rejected. See [Repository wiki
+configuration](/openwiki/operations/repository-wiki-config.md) for the full
+configuration model.
 
 ## Capabilities that apply to code mode only
 
@@ -165,24 +186,25 @@ Several capabilities are gated on `outputMode === "repository"` and therefore
 apply to code repository wikis only:
 
 - **Docs-only write boundary.** Repository init/update runs may only write under
-  `openwiki/`; writes escaping that tree are refused. In `local-wiki` mode the
-  docs-only check is relaxed and writes are allowed.
-- **Grounded Claims ownership.** Repository Claims state (the `/openwiki/.claims`
-  tree) is implementation-owned: generic read/write/edit/delete/ls/glob/grep
-  operations into Claims state paths are refused, and shell `execute` commands
-  that reference Claims state are rejected. This ownership boundary is applied
-  only in `repository` output mode — `isClaimsPath` returns false unless
-  `outputMode === "repository"`.
+  the configured wiki root; writes escaping that tree are refused with a message
+  naming the canonical root. In `local-wiki` mode the docs-only check is relaxed
+  and writes are allowed.
+- **Grounded Claims ownership.** Repository Claims state (the `/.claims` tree
+  beneath the configured wiki root) is implementation-owned: generic
+  read/write/edit/delete and discovery operations into Claims state paths are
+  refused, and shell `execute` commands that reference Claims state are
+  rejected. This ownership boundary is applied only in `repository` output mode
+  — `isClaimsPath` returns false unless `outputMode === "repository"`.
 - **Host-driven (coding-agent) runs.** Running OpenWiki inside Codex, Claude
   Code, OpenCode, and the other registered coding agents currently supports
   repository code wikis only, not personal brains. The MCP lifecycle the host
   drives (`openwiki_begin` → `openwiki_submit_plan` → `openwiki_next_page` →
   `openwiki_submit_page` → `openwiki_finish`) operates on a resolved Git
-  repository root and `openwiki/`, exposes read-only repository-wiki retrieval
-  plus the page-job generation queue, and never hands the host the connector
-  ingestion tools. The host researches the repository with its own native
-  tools, so connector-sourced context (including LangSmith) is not yet
-  supported in that path.
+  repository root and the configured wiki directory, exposes read-only
+  repository-wiki retrieval plus the page-job generation queue, and never hands
+  the host the connector ingestion tools. The host researches the repository
+  with its own native tools, so connector-sourced context (including LangSmith)
+  is not yet supported in that path.
 
   The `openwiki_begin` result returned to a host is explicitly bounded so large
   lists do not overwhelm the host context: `toHostActiveBeginView` caps the top
@@ -194,7 +216,7 @@ apply to code repository wikis only:
   `claimIssuePages`. The MCP server's `INSTRUCTIONS` tell the host to recover
   omitted paths with its own Git (`git diff --name-only <baseGitHead>..HEAD`,
   `git diff --name-only HEAD`, and `git ls-files --others --exclude-standard`,
-  excluding `openwiki/` and `.openwikiignore`), and rely on
+  excluding the wiki directory and `.openwikiignore`), and rely on
   `openwiki_next_page` for each page's Claims. Planning and page jobs read the
   run's own in-process state, so a bounded host view loses no required work.
 
@@ -247,6 +269,8 @@ whichever home directory is in effect.
 ## Related pages
 
 - [Architecture overview](../architecture/overview.md)
-- [Configuration](../operations/configuration.md)
+- [Coding-agent integrations](../integrations/coding-agents.md)
+- [Repository wiki configuration](../operations/repository-wiki-config.md)
+- [Quickstart](../quickstart.md)
+- [Onboarding workflow](../workflows/onboarding.md)
 - [Personal ingestion workflow](../workflows/personal-ingestion.md)
-- [Repository generation workflow](../workflows/repository-generation.md)

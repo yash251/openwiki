@@ -52,6 +52,8 @@ sources:
     resource: repo://test/agent/gemini-enterprise-claude.e2e.test.ts
   - id: openwiki-source-8826337e8c8799af4371a0e5
     resource: repo://test/agent/index-middleware.test.ts
+  - id: openwiki-source-572fcc46ddc5284811d920c7
+    resource: repo://test/agent/openai-compatible-stream-retry.test.ts
   - id: openwiki-source-b6012bb523844d86d43df530
     resource: repo://test/agent/redaction.test.ts
   - id: openwiki-source-d5f8bf1d374d40091b048814
@@ -174,10 +176,30 @@ sources:
     resource: repo://test/openrouter-debug-fetch.test.ts
   - id: openwiki-source-2b788920f8a5c721b3430f6c
     resource: repo://test/openwiki-home.test.ts
+  - id: openwiki-source-2164c51aeccf32920f8b7bb8
+    resource: repo://test/platform/atomic-rename.test.ts
+  - id: openwiki-source-296dd4b820184fc8401393c9
+    resource: repo://test/repository-wiki/config.test.ts
+  - id: openwiki-source-27f1f530496e018352579288
+    resource: repo://test/repository-wiki/ownership.test.ts
+  - id: openwiki-source-366e73b016a2e0859365517d
+    resource: repo://test/repository-wiki/paths.test.ts
+  - id: openwiki-source-e6ca9cde5d692fe8905a82ae
+    resource: repo://test/repository-wiki/preparation.test.ts
   - id: openwiki-source-1391f1c28006a2f5465f9f9c
     resource: repo://test/retrieval/wiki.test.ts
   - id: openwiki-source-3c6a11e2a3bca56fd0943e08
     resource: repo://test/setup/credentials/steps.test.ts
+  - id: openwiki-source-d337a8a4afd2614e0a264fee
+    resource: repo://test/telemetry/client-no-key.test.ts
+  - id: openwiki-source-142fc9b8e9409b07e4e0761b
+    resource: repo://test/telemetry/record-run-safe.test.ts
+  - id: openwiki-source-cfe8e85ce6acfbb2cc52e1c1
+    resource: repo://test/telemetry/telemetry-install-id.test.ts
+  - id: openwiki-source-869aa915b89c011e7c3d9e5c
+    resource: repo://test/telemetry/telemetry.test.ts
+  - id: openwiki-source-9ba5e33980ba1f452c6884d4
+    resource: repo://test/telemetry/with-run-telemetry.test.ts
   - id: openwiki-source-e3be493bc871948f42420690
     resource: repo://test/visualize/client-interaction.test.ts
   - id: openwiki-source-1904eaebd82125a3a3881dac
@@ -190,10 +212,10 @@ sources:
     resource: repo://tsconfig.json
   - id: openwiki-source-fbadcd8591b65031efaaedce
     resource: repo://vitest.config.ts
-generated: { by: "openwiki/0.10.0", at: "2026-12-19T08:04:23.900Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-19T08:04:23.900Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
 # Testing Guide
@@ -341,7 +363,7 @@ matching path. The most important mappings:
 
 | Test directory                                                                                                                                            | Source subsystem it validates                                                                                 |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `test/agent/`                                                                                                                                             | `src/agent/` — model creation (incl. the Mistral createModel branch), middleware, prompts (planner/page-worker and system prompts), Vertex AI surface dispatch, streaming, redaction (incl. `MISTRAL_API_KEY`), the repository runner (including parallel page workers, retry-before-skip, worker-response coercion, transcript bounding, and the real-model planner-truncation / malformed-tool-call recovery test), the agent backend glob-safety and conversation-history offload, update-noop fast-skip, repository source fingerprinting, OKF middleware, frontmatter validation, the wiki finalizer, the wiki translation middleware, OpenAI-compatible Entra (Microsoft Entra ID) token-provider and model-auth wiring, the wiki link normalizer, and the wiki internal-link validator plus its dogfood test |
+| `test/agent/`                                                                                                                                             | `src/agent/` — model creation (incl. the Mistral createModel branch), middleware, prompts (planner/page-worker and system prompts), Vertex AI surface dispatch, streaming (incl. the OpenAI-compatible stream-retry transport), redaction (incl. `MISTRAL_API_KEY`), the repository runner (including parallel page workers, retry-before-skip, worker-response coercion, transcript bounding, and the real-model planner-truncation / malformed-tool-call recovery test), the agent backend glob-safety and conversation-history offload, update-noop fast-skip, repository source fingerprinting, OKF middleware, frontmatter validation, the wiki finalizer, the wiki translation middleware, OpenAI-compatible Entra (Microsoft Entra ID) token-provider and model-auth wiring, the wiki link normalizer, and the wiki internal-link validator plus its dogfood test |
 | `test/claims/`                                                                                                                                            | `src/claims/` — grounded-claim core, the code claim brain, and evidence resolution                            |
 | `test/connectors/`                                                                                                                                        | `src/connectors/` — connector config, resilient fetch, MCP client/runtime, and per-source ingestion           |
 | `test/generation/`                                                                                                                                        | `src/generation/` — repository run lifecycle (including per-baseline fast-forward caching, the commit-messages-since-baseline planner context, and begin-view bounding), page planning, page-manifest persistence, and run-state persistence                                 |
@@ -350,7 +372,10 @@ matching path. The most important mappings:
 | `test/cli/` (incl. `test/cli/components/`, `test/cli/run-log/`)                                                                                                                    | `src/cli/` — CLI wiring, Ink components (the shared primitives, the first-run telemetry notice, the header, the status/help/dry-run/error/auth panels, the run view, and the interactive wiki-workspace manager), the run-log reducer/progress/summary/activity/tool-input helpers, and error diagnostics (`--debug` stack extraction/redaction, OpenRouter metadata, `previous_errors` capping)                                    |
 | `test/setup/`                                                                                                                                             | `src/setup/` — the credentials setup wizard (incl. the Mistral provider article)                                                                   |
 | `test/visualize/`                                                                                                                                          | `src/visualize/` — the live-server/static-export HTML page, graph payload, server, static export, client-lib pure logic, and browser client interaction wiring |
-| `test/config/`, `test/mermaid/` (fence extraction, the validator with the DOM shim, wiki `validateWikiMermaid`, and the parser-unavailable heuristic fallback), `test/retrieval/` (`searchWiki`/`readWikiSections`), `test/linking/`, `test/scheduling/`, `test/telemetry/`, `test/auth/`, `test/ingestion/`, `test/platform/` | the matching `src/` subsystem                                                                                 |
+| `test/repository-wiki/`                                                                                                                                    | `src/repository-wiki/` — wiki directory path normalization, config read/persist, ownership classification, and init/update preparation |
+| `test/platform/`                                                                                                                                           | `src/platform/` — cross-platform filesystem primitives (atomic rename with Windows retry, filesystem errors, language tags, Windows ACL, diagnostics) |
+| `test/telemetry/`                                                                                                                                          | `src/telemetry/` — event capture (mocked PostHog/ci-info), install-id persistence, run-scoped telemetry, and the no-API-key no-op path |
+| `test/config/`, `test/mermaid/` (fence extraction, the validator with the DOM shim, wiki `validateWikiMermaid`, and the parser-unavailable heuristic fallback), `test/retrieval/` (`searchWiki`/`readWikiSections`), `test/linking/`, `test/scheduling/`, `test/auth/`, `test/ingestion/` | the matching `src/` subsystem                                                                                 |
 
 Related architecture and subsystem pages: the
 [source map](../architecture/source-map.md),
@@ -714,6 +739,23 @@ and explicit `api-key` modes, `entra-id` mode replaces it with a renewable
 callback (honored for both Chat Completions and Responses transports, with the
 stale static key discarded), an unsafe (non-HTTPS) base URL is rejected before
 model construction, and an invalid `OPENAI_COMPATIBLE_AUTH` mode is rejected.
+
+`test/agent/openai-compatible-stream-retry.test.ts` exercises the
+OpenAI-compatible **streaming transport retry** contract that
+`createModel` mounts when `OPENWIKI_OPENAI_COMPATIBLE_STREAMING` is enabled. It
+builds a real `ChatOpenAICompletions` model with a stubbed `fetch` that returns
+a `ReadableStream` SSE body whose `pull` can error mid-stream, and asserts: a
+stream that errors with a `terminated`/`UND_ERR_BODY_TIMEOUT` cause is
+restarted from scratch — the same request body is sent again and the partial
+answer from the failed attempt is discarded (so a truncated stream is not
+merged with a retry); after the configured number of retries the model
+rejects with `stream interrupted after N attempts` (the default one retry
+yields three attempts total — the original plus two retries); an unrelated
+stream error (`invalid response`, not a transport termination) is **not**
+retried (only one `fetch` call); and cancellation during the backoff between
+attempts is honored — when the caller's `AbortSignal` fires during the
+`scheduler.wait`, the invoke rejects with an abort error after a single
+attempt.
 
 The agent subsystem directory also holds the OKF-authoring-pipeline tests:
 `test/agent/frontmatter-validator.test.ts` exercises `validateOkfFrontmatter`
@@ -1101,6 +1143,81 @@ interpolated by the shell, and pushes via
 in the temporary helper script and the CI/CD variable — never on the command
 line. This pins the credential-handling contract so a future edit that leaks the
 token into a trace or a remote URL fails the suite.
+
+### Repository-wiki: paths, config, ownership, and preparation
+
+`test/repository-wiki/` mirrors `src/repository-wiki/`, the subsystem that
+resolves and prepares the repository's wiki location and validates its
+ownership before a generation run touches it. The four files split that
+contract by concern:
+
+- `test/repository-wiki/paths.test.ts` exercises
+  `RepositoryWikiPaths`/`normalizeRepositoryWikiDirectory`/
+  `resolveRepositoryWikiRoot` from `src/repository-wiki/paths.ts`. It pins the
+  default directory (`openwiki`), portable normalization of
+  repository-relative input (forward-slash collapsing, Unicode, spaces),
+  and the rejection of unsafe input — empty/whitespace, leading/trailing
+  separators, absolute and Windows-drive paths, dot-segments, `.git`
+  components, and NUL/newline control characters — so a configured wiki
+  directory can never escape the repository root or target a protected path.
+- `test/repository-wiki/config.test.ts` exercises
+  `persistRepositoryWikiConfig`/`readRepositoryWikiConfig`/
+  `resolveRepositoryWikiLocation` from `src/repository-wiki/config.ts`. It
+  defaults to the `openwiki` directory when no `.openwiki.json` config file
+  exists, reads and normalizes strict custom configuration (a JSON
+  `wikiDirectory` with escaped backslashes), validates directory naming, and
+  persists new config atomically — including symlink rejection so a config
+  that points the wiki at a directory outside the repository is rejected
+  before any run I/O.
+- `test/repository-wiki/ownership.test.ts` exercises
+  `inspectRepositoryWikiOwnership` from `src/repository-wiki/ownership.ts`,
+  the pre-flight classifier that decides whether a target directory is safe to
+  author into. It classifies an absent or empty target, permits a single
+  regular `INSTRUCTIONS.md` brief (`instructions-only`), recognizes the
+  OpenWiki ownership markers (`.last-update.json`, `.page-manifest.json`,
+  `.claims`), and returns all recognized markers in stable order.
+- `test/repository-wiki/preparation.test.ts` exercises
+  `prepareRepositoryWikiLocation` from `src/repository-wiki/preparation.ts`,
+  which combines the config and ownership classifiers with the init/update
+  modes. It prepares the implicit default without creating a config file,
+  classifies a custom init target (absent, empty, instructions-only, or
+  managed by the ownership markers), and refuses to author into a directory
+  that another tool already owns.
+
+### Platform: atomic rename and filesystem errors
+
+`test/platform/` mirrors `src/platform/`, the cross-platform filesystem
+primitives. `test/platform/atomic-rename.test.ts` exercises
+`writeTextAtomic` from `src/integrations/install/atomic-file.ts`, the
+atomic-rename primitive that every durable write (page manifests, run state,
+update metadata, MCP config) relies on. It mocks `node:fs/promises`,
+`node:os`, and `node:timers/promises` to inject Windows locking failures
+deterministically: on `win32` a transient `EPERM`/`EBUSY` rename failure
+retries the **same** temporary file after a backoff (and succeeds), a
+persistent Windows lock exhausts the exponential backoff
+(`10`/`20`/`40`/`80`/`160` ms, six attempts) preserving the original
+destination and reporting the last error, and non-Windows platforms
+(linux/darwin) or non-retryable codes (`ENOENT`/`EACCES`) fail immediately
+without retrying. Sibling files
+(`test/platform/diagnostics.test.ts`, `test/platform/fs-errors.test.ts`,
+`test/platform/language.test.ts`, `test/platform/utils.test.ts`,
+`test/platform/windows-acl.test.ts`) cover platform diagnostics, filesystem
+error classification, language-tag handling, cross-platform utilities, and
+Windows ACL behavior.
+
+### Telemetry
+
+`test/telemetry/` mirrors `src/telemetry/`. `test/telemetry/telemetry.test.ts`
+is the broadest suite: it mocks the two external boundaries (`ci-info` for CI
+detection and `PostHog` for capture) with `vi.hoisted` so nothing hits the
+network and CI detection is deterministic, while the install id and the tee
+use the real filesystem in a temp directory. It pins event capture, the
+install-id persistence, CI-name attribution, and the `withRunTelemetry`
+wrapper. Sibling files cover the no-API-key no-op path
+(`client-no-key.test.ts`), the `recordRunSafe` failure-isolation guard
+(`record-run-safe.test.ts`), the install-id lifecycle
+(`telemetry-install-id.test.ts`), and the run-scoped telemetry wrapper
+(`with-run-telemetry.test.ts`).
 
 ### CLI: run-log, diagnostics, and Ink components
 
@@ -1695,6 +1812,9 @@ file or directory, or `-t "<name>"` to scope by test name.
 - **Integrations/MCP CLI runners:** `pnpm exec vitest run test/cli/integrations-runners.test.ts`.
 - **Code-mode ingestion setup:** `pnpm exec vitest run test/ingestion/code-mode.test.ts`.
 - **GitLab CI example credential security:** `pnpm exec vitest run test/gitlab-example-security.test.ts` (pins that `examples/openwiki-update.gitlab-ci.yml` keeps `$OPENWIKI_GITLAB_TOKEN` out of remote URLs and traced commands via a temporary credential helper and `set +x`).
+- **Repository-wiki paths and config:** `pnpm exec vitest run test/repository-wiki/` (directory normalization and unsafe-input rejection in `paths.test.ts`, strict config read/persist and symlink rejection in `config.test.ts`, ownership classification in `ownership.test.ts`, and init/update preparation in `preparation.test.ts`), or scope by file — e.g. `pnpm exec vitest run test/repository-wiki/preparation.test.ts` for the location-preparation contract.
+- **Atomic rename (Windows retry):** `pnpm exec vitest run test/platform/atomic-rename.test.ts` (transient `EPERM`/`EBUSY` retry with backoff, persistent-lock exhaustion preserving the destination, and non-retryable codes failing immediately).
+- **Telemetry:** `pnpm exec vitest run test/telemetry/` (mocked PostHog/ci-info event capture, install-id persistence, run-scoped telemetry, and the no-API-key no-op path), or `pnpm exec vitest run test/telemetry/telemetry.test.ts` for the core capture suite.
 - **Visualizer graph builder:** `pnpm exec vitest run test/visualize/visualize-graph.test.ts`.
 - **Visualizer client interaction regression:** `pnpm exec vitest run test/visualize/client-interaction.test.ts` (jsdom; run `test/visualize/` for the full page/graph/client-lib slice).
 - **Mermaid validation (incl. comment well-formedness):** `pnpm exec vitest run test/mermaid/mermaid-validate.test.ts` (accepts all four generated diagram types, flags broken labels and reserved `end` node ids, degrades only failing fences to a repair-marker `text` fence, and `keeps one well-formed comment when the parser error echoes --→` so the embedded HTML comment never re-forms `--`), or `pnpm exec vitest run test/mermaid/` for the full slice (fence extraction, wiki `validateWikiMermaid` against a stub backend, the parser-unavailable heuristic fallback, and the DOM shim).
@@ -1706,6 +1826,7 @@ file or directory, or `-t "<name>"` to scope by test name.
 - **OpenRouter base URL in createModel:** `pnpm exec vitest run test/agent/create-model.test.ts -t "createModel openrouter base URL"` (default `https://openrouter.ai/api/v1` when unset, `OPENROUTER_BASE_URL` override passed through to `ChatOpenRouter` as `baseURL`).
 - **OpenRouter base URL diagnostics:** `pnpm exec vitest run test/config/env-behavior.test.ts -t "validates the OpenRouter base URL as a non-secret setting"` (`OPENROUTER_BASE_URL` previewed unredacted with an `invalid base URL` warning, mirroring the bob base-URL diagnostic).
 - **OpenAI-compatible streaming transport opt-in:** `pnpm exec vitest run test/openai-compatible-streaming.test.ts` (`OPENWIKI_OPENAI_COMPATIBLE_STREAMING` gates `streaming: true` for the `openai-compatible` provider only, never leaking onto the plain `openai` provider; the streaming transport surfaces the roleless first SSE delta that `coerceRepositoryWorkerModelResponse` coerces).
+- **OpenAI-compatible stream-retry transport:** `pnpm exec vitest run test/agent/openai-compatible-stream-retry.test.ts` (a terminated/`UND_ERR_BODY_TIMEOUT` stream is restarted with the same body and the partial answer discarded, the retry budget rejects with `stream interrupted after N attempts`, unrelated stream errors are not retried, and cancellation during backoff is honored).
 - **OpenAI-compatible Responses API opt-in:** `pnpm exec vitest run test/openai-compatible-responses.test.ts` (`OPENWIKI_OPENAI_COMPATIBLE_USE_RESPONSES_API` switches `useResponsesApi` from the default `false` to `true` for the `openai-compatible` provider).
 - **Ink components (expanded suite):** `pnpm exec vitest run test/cli/components/` (the shared primitives, the first-run telemetry notice, the header, the status/help/dry-run/error/auth panels, the run view, the Markdown renderer, and the interactive wiki-workspace manager), or scope by file — e.g. `pnpm exec vitest run test/cli/components/wiki-workspace-manager.test.tsx` for the workspace-selection keyboard flow, `test/cli/components/first-run-notice.test.tsx` for the telemetry-notice wrapper/width, `test/cli/components/header.test.tsx` for the compact header wordmark/provider/model, `test/cli/components/panels.test.tsx` for the status/help/dry-run/error views, `test/cli/components/run-view.test.tsx` for the ingestion summary and run view, or `test/cli/components/markdown.test.tsx` for the `MarkdownText`/`getTokenChildren`/`renderPlainTable` renderer.
 - **Mistral API-key redaction:** `pnpm exec vitest run test/agent/redaction.test.ts -t "redacts the exact value of MISTRAL_API_KEY when set"` (`sanitizeDiagnosticText` replaces the secret with `[REDACTED:MISTRAL_API_KEY]`).

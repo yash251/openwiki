@@ -16,6 +16,12 @@ sources:
     resource: repo://src/cli/integrations.ts
   - id: openwiki-source-67e72f9455b70ea24879a8af
     resource: repo://src/cli/link.tsx
+  - id: openwiki-source-5533fa23fc222780d009da1b
+    resource: repo://src/cli/run-log/activity.ts
+  - id: openwiki-source-093863c0390c8bcc175fd22b
+    resource: repo://src/cli/run-log/reducer.ts
+  - id: openwiki-source-80451f737481427280452b95
+    resource: repo://src/cli/run-log/types.ts
   - id: openwiki-source-8d81ffb5996861d05633851c
     resource: repo://src/cli/run-mode.ts
   - id: openwiki-source-106c72a9cb6dd904077fc747
@@ -28,12 +34,14 @@ sources:
     resource: repo://src/platform/diagnostics.ts
   - id: openwiki-source-349c953869b025f9d4935470
     resource: repo://src/platform/language.ts
+  - id: openwiki-source-5d25ecd98f558445d230232f
+    resource: repo://src/repository-wiki/paths.ts
   - id: openwiki-source-f5f9f9512cc2874a9127f6e1
     resource: repo://test/cli/diagnostics/error-diagnostics.test.ts
-generated: { by: "openwiki/0.7.3", at: "2026-11-04T08:06:10.698Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-04T08:06:10.698Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
 # CLI Commands and Flags
@@ -98,7 +106,7 @@ rather than throwing, so the entrypoint decides uniformly whether to print the
 error to stderr or surface it in the UI. A leading `--help`/`-h` yields
 `{ kind: "help" }`, and an argv that matches no subcommand is treated as a `run`.
 
-### Run commands: init, update, print, mode, model, language
+### Run commands: init, update, print, mode, model, language, wiki-dir
 
 Any invocation that is not a recognized subcommand is parsed by
 `parseRunCommand`, producing a `run` command whose `command` field is one of
@@ -116,6 +124,23 @@ sets `OPENWIKI_DEBUG` at parse time, and the developer-only `--dry-run` is
 rejected as an unknown option outside development mode
 (`NODE_ENV=development` or `OPENWIKI_DEV=1`). Remaining positional words are
 joined into the user message.
+
+`--wiki-dir <directory>` selects the repository-relative directory the code-mode
+wiki is written to. It is validated through `normalizeRepositoryWikiDirectory`
+(in `src/repository-wiki/paths.ts`), which rejects absolute and Windows-drive
+paths, leading/trailing whitespace, control characters, empty/dot/`..`/whitespace-padded
+segments, and the reserved `.git` directory, and slash-normalizes the result. The
+flag may be specified at most once. It is only valid together with `--init` or
+`--update` (using it with a plain chat is an error) and only in code mode (using
+it in personal mode is an error); both restrictions are enforced after the parse
+loop, before the `run` command is returned. The parsed value is carried on the
+`run` command as `wikiDirectory` and flows into `prepareRepositoryWikiLocation`,
+which decides whether to initialize a fresh managed wiki at that directory or
+recover an existing one. The wiki-directory concept — selection precedence, the
+default `openwiki/`, and how the directory is persisted in `.openwiki.json` — is
+covered in [Two run modes](../concepts/two-modes.md); see also
+[CI scheduling](./ci-scheduling.md), where `--wiki-dir` is passed to scheduled
+non-interactive runs.
 
 The `resolveLanguage`/`requireResolvedLanguage` internals — how
 `getCanonicalLocales` and `DisplayNames` distinguish a recognized BCP-47 code
@@ -181,9 +206,12 @@ clean `update` that can be skipped before credentials are needed.
 resolve mode-specific cwd/output, wrap the run in `withRunTelemetry`, perform
 code-mode repo setup (`ensureCodeModeRepoSetup`, creating the workflow on
 `init`), run code-mode connectors to augment the message, and then invoke
-`runOpenWikiAgent`. The interactive `App` additionally handles help/error views,
-credential setup, and auto-exit for a real init/update run
-(`shouldAutoExitStartupRun`).
+`runOpenWikiAgent`. The two paths build the wiki location identically: for an
+`init`/`update` in code mode they call `prepareRepositoryWikiLocation` with the
+command's `wikiDirectory` (the parsed `--wiki-dir` value), and for a code-mode
+chat they call `resolveRepositoryWikiLocation`. The interactive `App`
+additionally handles help/error views, credential setup, and auto-exit for a
+real init/update run (`shouldAutoExitStartupRun`).
 
 ## Link and workspace management
 
@@ -191,7 +219,7 @@ credential setup, and auto-exit for a real init/update run
 (`runLinkCommand` in `src/cli/link.tsx`). It requires an interactive terminal
 (stdin and stdout both TTYs), resolves a repository finder root from the given
 directory (default `.`), reads the existing workspace registry, and renders the
-In `WikiWorkspaceManager` to let the user create and name workspaces of related
+`WikiWorkspaceManager` to let the user create and name workspaces of related
 repository wikis. On submit it saves the updated workspace collection; on cancel
 it exits cleanly. More than one argument, or a leading-dash argument, is a parse
 error (`Usage: openwiki link [directory]`).
@@ -275,6 +303,41 @@ directory (default `openwiki`, default port `4321`, opens a browser unless
 `--export` cannot be combined with `--port` or `--no-open`. `runVisualizeCommand`
 resolves the wiki root against the cwd and either exports the static visualizer
 or runs the visualize server.
+
+## Run-view wiring and the run log
+
+The interactive `App` renders a single `RunView` driven by a bounded `RunLogItem`
+list. While a run is in progress, every `OpenWikiRunEvent` is folded into that
+list by `appendRunLogEvent` (in `src/cli/run-log/reducer.ts`): main-agent prose is
+kept in one replaceable text buffer while subgraph prose is discarded,
+`repository_progress` events update one progress entry, and `tool_start`/
+`tool_end` events build an aggregate tool summary plus explicit filesystem path
+activities. Tool-start discards earlier narration because a later tool call proves
+that prose was narration rather than the final answer; the summary counts reads,
+searches (`glob`/`grep`/`ls`), writes (`edit_file`/`write_file`), and tasks.
+Diagnostic events are capped at 20 entries and path activities at 8, so a long
+run cannot grow the log unbounded.
+
+Filesystem tool paths are classified by `getToolPathActivities`
+(`src/cli/run-log/activity.ts`), which reads `read_file`/`edit_file`/`write_file`
+path keys and `glob`/`grep`/`ls` search scopes — shell commands are excluded
+because their text is not reliable path provenance. Each path is normalized and
+scoped against the active wiki directory (default `openwiki`): paths inside the
+wiki directory or the `.claims` directory are `openwiki`, everything else is
+`repository`. The interactive `App` seeds this scope from the resolved
+`wikiLocation.directory` (set during code-mode setup from `prepareRepositoryWikiLocation`),
+so the activity tree correctly distinguishes wiki-page edits from repository
+exploration even when `--wiki-dir` selects a non-default directory. The same
+`wikiDirectory` value threads into `DryRunView` and the `InitSetup` credential
+walk when applicable.
+
+Render is throttled: token-text events never trigger a redraw, while structured
+events schedule at most one redraw per 250 ms (`RUN_LOG_RENDER_DELAY_MS`),
+coalescing bursts so Ink redraws at most four times per second while preserving
+the final in-memory log. `RunView` is rendered for the `running`, `ingestion-running`,
+`ingestion-success`, and `success` (auto-exit) states, carrying the run command,
+credential diagnostics, log, message, and model id; the print path reuses the same
+event stream and writes `formatRepositoryPrintProgress` into its output buffer.
 
 ## Environment loading and telemetry
 

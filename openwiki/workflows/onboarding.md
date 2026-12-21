@@ -22,6 +22,10 @@ sources:
     resource: repo://src/ingestion/code-mode.ts
   - id: openwiki-source-349c953869b025f9d4935470
     resource: repo://src/platform/language.ts
+  - id: openwiki-source-242af4858d26d1fea5f91cd7
+    resource: repo://src/repository-wiki/config.ts
+  - id: openwiki-source-964ae6efe5fedf7f60c60d02
+    resource: repo://src/repository-wiki/preparation.ts
   - id: openwiki-source-28a5ae6f5a5bb7466bd04868
     resource: repo://src/setup/credentials/constants.ts
   - id: openwiki-source-c35800ddf00768a1fa848d13
@@ -32,12 +36,10 @@ sources:
     resource: repo://src/setup/credentials/use-init-setup.ts
   - id: openwiki-source-14d4f389b56575bb7afd1310
     resource: repo://src/setup/onboarding.ts
-  - id: openwiki-source-224b03172757408e1b558fa7
-    resource: repo://test/ingestion/code-mode.test.ts
-generated: { by: "openwiki/0.8.0", at: "2026-11-05T08:06:42.707Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T08:06:26.761Z" }
 verified:
-  - by: openwiki/0.8.0
-    at: 2026-11-05T08:06:42.707Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T08:06:26.761Z
 ---
 
 # Onboarding and Setup
@@ -280,6 +282,43 @@ the repo), and `onboarding.json` is saved with `wikiGoal` cleared. The target
 repository defaults to the nearest ancestor of the working directory containing a
 `.git` directory (`findNearestGitRepoRoot`), falling back to the current
 directory when none is found.
+
+### Wiki directory selection during init
+
+A code-mode repository keeps its generated wiki in one directory beneath the
+repository root. Which directory is selected is resolved before
+`ensureCodeModeRepoSetup` runs, and the same resolution feeds the repository
+brief, the agent snippets, and the workflow file. The resolution order is
+`resolveRepositoryWikiLocation` (and its sync counterpart used by the startup
+checks): a persisted selection in the repository-root `.openwiki.json` file
+wins, then an explicit `--wiki-dir` option, then the default `openwiki/`
+(`DEFAULT_REPOSITORY_WIKI_DIRECTORY`). The resolved location reports its
+`source` as `config`, `option`, or `default` accordingly, and a `--wiki-dir`
+value that conflicts with an existing `.openwiki.json` selection is rejected
+rather than silently migrated — moving a repository wiki is not supported.
+
+For the `init` and `update` commands the CLI goes one step further through
+`prepareRepositoryWikiLocation` before bootstrap. When the resolved directory is
+already the persisted config or the default `openwiki/`, no config write is
+needed. A custom selection (one that is neither persisted nor the default) is
+inspected for ownership first: `inspectRepositoryWikiOwnership` classifies the
+target as `absent`, `empty`, `instructions-only` (only an `INSTRUCTIONS.md`),
+`managed` (OpenWiki ownership markers present), `unmanaged` (other content), or
+`unsafe` (e.g. a marker that is a symlink). `init` rejects an `unmanaged`
+target and `update` rejects anything that is not `managed`, so init cannot
+clobber a directory of unrelated files and update cannot "recover" into a
+directory OpenWiki never managed. A safe, non-default selection is then
+persisted atomically to `.openwiki.json` (`persistRepositoryWikiConfig`, which
+itself refuses to overwrite an existing selection with a different one); a
+`dryRun` reports the planned write without performing it. Chat runs skip
+preparation and only resolve the location, and the durable `beginRepositoryRun`
+path re-derives the location from the prepared one it receives. The setup
+wizard mirrors this resolution for its `code-repo-confirm` step: it resolves
+`resolveRepositoryWikiLocation(codeRepoRoot, requestedWikiDirectory)` and
+surfaces the resulting directory, defaulting the displayed path back to
+`openwiki/` when resolution fails. See
+[Repository wiki configuration](../operations/repository-wiki-config.md) for
+the `.openwiki.json` schema and ownership rules.
 
 Repository setup for a code-mode run is performed by `ensureCodeModeRepoSetup`,
 invoked before both interactive/`--print` runs (in the CLI runner) and durable
